@@ -1,12 +1,9 @@
-#!/usr/bin/env python3
-
 import sys
-from argparse import _ArgumentGroup, Namespace
-from enum import StrEnum
+from argparse import Namespace, _ArgumentGroup
 from collections.abc import Callable
+from enum import StrEnum
 
 from ..consts import *
-
 from ..utils.args import *
 from ..utils.css import *
 from ..utils.log import *

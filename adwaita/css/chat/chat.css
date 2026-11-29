@@ -1,3 +1,6 @@
+@import "messages.css";
+@import "sidebar.css";
+
 html.client_chat_frame
 {
     body
