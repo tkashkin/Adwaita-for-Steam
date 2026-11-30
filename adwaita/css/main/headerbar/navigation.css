@@ -1,8 +1,8 @@
 /* TopBar */
-body.DesktopUI div._3Z7VQ1IMk4E3HsHvrkLNgo
+body.DesktopUI div.d6lC1DgobB8-
 {
     /* SuperNavBar */
-    div._3Z3ohQ8-1NKnCZkbS6fvy
+    div.AvYYV-KXj-0-
     {
         -webkit-app-region: unset !important;
         display: flex !important;
@@ -16,7 +16,7 @@ body.DesktopUI div._3Z7VQ1IMk4E3HsHvrkLNgo
         contain: layout style paint !important;
 
         /* SuperNav */
-        div._2D64jIEK7wpUR_NlObDW76
+        div.TeJUR2Ktcfk-
         {
             -webkit-app-region: no-drag !important;
             display: flex !important;
@@ -28,7 +28,7 @@ body.DesktopUI div._3Z7VQ1IMk4E3HsHvrkLNgo
             transition: none !important;
 
             /* Back and Forward buttons */
-            svg._25lBLzuVeYAUG279up4xP8
+            svg.qMSrq2IijdQ-
             {
                 -webkit-app-region: no-drag !important;
                 position: absolute !important;
@@ -68,7 +68,7 @@ body.DesktopUI div._3Z7VQ1IMk4E3HsHvrkLNgo
                 }
 
                 /* Disabled */
-                &._2cO0HdvLEGAdhosLekWsmo
+                &.bCgE577BMXA-
                 {
                     pointer-events: none !important;
                     opacity: 0.5 !important;
@@ -76,7 +76,7 @@ body.DesktopUI div._3Z7VQ1IMk4E3HsHvrkLNgo
             }
 
             /* SuperNavMenu */
-            div._7AlhCx3XGzBeIrQaCneUD
+            div._9i6wly5eFP8-
             {
                 -webkit-app-region: unset !important;
                 box-sizing: border-box !important;
@@ -86,13 +86,13 @@ body.DesktopUI div._3Z7VQ1IMk4E3HsHvrkLNgo
                 transition: none !important;
 
                 /* Disabled */
-                &._2cO0HdvLEGAdhosLekWsmo
+                &.bCgE577BMXA-
                 {
                     pointer-events: none !important;
                 }
 
                 /* Navigation menu button */
-                div._19axKcqYRuaJ8vdYKYmtTQ
+                div._7Ncqx72nJZs-
                 {
                     -webkit-app-region: unset !important;
                     cursor: var(--adw-cursor-pointer) !important;
@@ -121,7 +121,7 @@ body.DesktopUI div._3Z7VQ1IMk4E3HsHvrkLNgo
                     transition: none !important;
 
                     &:hover,
-                    div._7AlhCx3XGzBeIrQaCneUD._3rgV8pPmQvZC-01x9l-q-N & /* Menu open */
+                    div._9i6wly5eFP8-._--XFGHAJq5c- &  /* Menu open */
                     {
                         background: color-mix(in srgb, currentColor var(--adw-hover-opacity), transparent) !important;
                         box-shadow: var(--adw-button-hc-outline) !important;
@@ -133,7 +133,7 @@ body.DesktopUI div._3Z7VQ1IMk4E3HsHvrkLNgo
                         box-shadow: var(--adw-button-hc-outline) !important;
                     }
 
-                    div._7AlhCx3XGzBeIrQaCneUD._1gqEjB5QsKT_NftD1dEsdZ & /* Selected */
+                    div._9i6wly5eFP8-._1CKlUMeUypQ- &  /* Selected */
                     {
                         background: color-mix(in srgb, currentColor var(--adw-selected-opacity), transparent) !important;
                         text-shadow: none !important;
@@ -170,30 +170,30 @@ body.DesktopUI div._3Z7VQ1IMk4E3HsHvrkLNgo
                     }
                 }
 
-                &:nth-of-type(1) div._19axKcqYRuaJ8vdYKYmtTQ::before
+                &:nth-of-type(1) div._7Ncqx72nJZs-::before
                 {
                     -webkit-mask-image: var(--adw-icon-nav-store);
                 }
 
-                &:nth-of-type(2) div._19axKcqYRuaJ8vdYKYmtTQ::before
+                &:nth-of-type(2) div._7Ncqx72nJZs-::before
                 {
                     -webkit-mask-image: var(--adw-icon-nav-library);
                 }
 
-                &:nth-of-type(3) div._19axKcqYRuaJ8vdYKYmtTQ::before
+                &:nth-of-type(3) div._7Ncqx72nJZs-::before
                 {
                     -webkit-mask-image: var(--adw-icon-nav-community);
                 }
 
                 &:nth-of-type(4)
                 {
-                    div._19axKcqYRuaJ8vdYKYmtTQ::before
+                    div._7Ncqx72nJZs-::before
                     {
                         -webkit-mask-image: var(--adw-icon-nav-profile);
                     }
 
                     /* Profile button text */
-                    div._19axKcqYRuaJ8vdYKYmtTQ span
+                    div._7Ncqx72nJZs- span
                     {
                         text-indent: -9999px !important;
                         line-height: 0 !important;
@@ -208,7 +208,7 @@ body.DesktopUI div._3Z7VQ1IMk4E3HsHvrkLNgo
                     }
                 }
 
-                &:nth-of-type(5) div._19axKcqYRuaJ8vdYKYmtTQ::before
+                &:nth-of-type(5) div._7Ncqx72nJZs-::before
                 {
                     -webkit-mask-image: var(--adw-icon-nav-console);
                 }
@@ -220,11 +220,11 @@ body.DesktopUI div._3Z7VQ1IMk4E3HsHvrkLNgo
 /* Small window width - make buttons compact */
 @media (max-width: 1400px)
 {
-    body.DesktopUI div._3Z7VQ1IMk4E3HsHvrkLNgo div._3Z3ohQ8-1NKnCZkbS6fvy div._2D64jIEK7wpUR_NlObDW76 div._7AlhCx3XGzBeIrQaCneUD
+    body.DesktopUI div.d6lC1DgobB8- div.AvYYV-KXj-0- div.TeJUR2Ktcfk- div._9i6wly5eFP8-
     {
         height: 40px !important;
 
-        div._19axKcqYRuaJ8vdYKYmtTQ
+        div._7Ncqx72nJZs-
         {
             flex-direction: column !important;
             width: 90px !important;
@@ -245,7 +245,7 @@ body.DesktopUI div._3Z7VQ1IMk4E3HsHvrkLNgo
 /* Smaller window width - hide console button if it's visible */
 @media (max-width: 1200px)
 {
-    body.DesktopUI div._3Z7VQ1IMk4E3HsHvrkLNgo div._3Z3ohQ8-1NKnCZkbS6fvy div._2D64jIEK7wpUR_NlObDW76 div._7AlhCx3XGzBeIrQaCneUD:nth-of-type(5)
+    body.DesktopUI div.d6lC1DgobB8- div.AvYYV-KXj-0- div.TeJUR2Ktcfk- div._9i6wly5eFP8-:nth-of-type(5)
     {
         display: none !important;
     }

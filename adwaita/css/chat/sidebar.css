@@ -5,7 +5,7 @@ html.client_chat_frame
     div.friendListHeaderContainer,
     div.friendlistListContainer,
     div.chatRoomListContainer,
-    div._18bmBH7zyngCgHtgY3IEL_
+    div.BuOf-FVyBVY-
     {
         background: var(--adw-local-sidebar-bg) !important;
         transition: none !important;
@@ -406,7 +406,7 @@ html.client_chat_frame
                         background: color-mix(in srgb, currentColor var(--adw-active-opacity), transparent) !important;
                     }
 
-                    div.nibodjvvrm86uCfnnAn4g
+                    div.smhvevvCFp8-
                     {
                         width: 28px !important;
                         height: 28px !important;
@@ -576,7 +576,9 @@ html.client_chat_frame
                 transition: width var(--adw-transition-duration), height var(--adw-transition-duration) !important;
                 flex-shrink: 0 !important;
 
-                div.quickAccessFriend, div.nibodjvvrm86uCfnnAn4g, div.ChatRoomGroupAvatar
+                div.quickAccessFriend,
+                div.smhvevvCFp8-,
+                div.ChatRoomGroupAvatar
                 {
                     padding: 0 !important;
                     margin: 0 !important;
@@ -652,23 +654,23 @@ html.client_chat_frame
 
     div.FriendsListContent
     {
-        div._1qeW35auMlJ5pJVNtBC-bF
+        div.u-hyk5J5tIY-
         {
             display: none !important;
         }
     }
 
-    div._18bmBH7zyngCgHtgY3IEL_
+    div.BuOf-FVyBVY-
     {
         margin-top: 46px !important;
 
-        div._3t-tVOpu2n074cjZsygYfm
+        div._4HFTHtG6xpI-
         {
             justify-content: center !important;
         }
     }
 
-    &:has(div._18bmBH7zyngCgHtgY3IEL_) div.currentUserContainer
+    &:has(div.BuOf-FVyBVY-) div.currentUserContainer
     {
         display: none !important;
     }
@@ -853,7 +855,7 @@ html.client_chat_frame
                 height: 40px !important;
                 align-items: center !important;
 
-                div.nibodjvvrm86uCfnnAn4g
+                div.smhvevvCFp8-
                 {
                     width: 36px !important;
                     height: 36px !important;
@@ -894,7 +896,7 @@ html.client_chat_frame
                         margin: 0 !important;
                     }
 
-                    div._3sxE7F1LV2IcSX68YsH9dI
+                    div._9lhfreYH7b4-
                     {
                         display: flex !important;
                         flex-direction: row !important;
@@ -927,17 +929,18 @@ html.client_chat_frame
                         }
                     }
 
-                    div.ContextMenuButton, div._1DsumfIa3MlkzUV9EXY5W9
+                    div.ContextMenuButton,
+                    div.SF1sJnuMqxw-
                     {
                         display: none !important;
                     }
 
-                    div.nOdcT-MoOaXGePXLyPe0H
+                    div.DiM-YEuAiRQ-
                     {
                         padding-right: 6px !important;
                     }
 
-                    div.KxAI_M9gWx3OnKSshHOs6
+                    div.da-aiolTzeA-
                     {
                         width: 16px !important;
                         height: 16px !important;
@@ -959,20 +962,22 @@ html.client_chat_frame
                 {
                     height: 26px !important;
 
-                    div.nibodjvvrm86uCfnnAn4g
+                    div.smhvevvCFp8-
                     {
                         width: 20px !important;
                         height: 20px !important;
                         margin: 3px 0 !important;
                     }
 
-                    div.labelHolder div._4ZTzGZ5TTgFyfw1DcXLXS, div.labelHolder div.nOdcT-MoOaXGePXLyPe0H, div.labelHolder span
+                    div.labelHolder div.JT7Tc3-HVD8-,
+                    div.labelHolder div.DiM-YEuAiRQ-,
+                    div.labelHolder span
                     {
                         height: 26px !important;
                         line-height: 26px !important;
                     }
 
-                    div._3sxE7F1LV2IcSX68YsH9dI
+                    div._9lhfreYH7b4-
                     {
                         display: none !important;
                     }

@@ -9,6 +9,10 @@ const popups = {
         css: ["/adwaita/css/chat/chat.css"],
         js: ["/adwaita/js/chat/chat.js"]
     },
+    login: {
+        match: /^SP DesktopLoginWindow(?:_.*)?$/,
+        css: ["/adwaita/css/dialogs/login.css"]
+    },
     dialogs: {
         match: /^PopupWindow_.*$/,
         css: ["/adwaita/css/dialogs/dialogs.css"],
@@ -16,8 +20,7 @@ const popups = {
     },
     menus: {
         match: /^(?:contextmenu_.*|(?!MainMenu|QuickAccess).*(?:Menu|Supernav)(?:_uid[0-9]+)?)$/,
-        css: ["/adwaita/css/menus/menus.css"],
-        js: []
+        css: ["/adwaita/css/menus/menus.css"]
     }
 };
 
@@ -30,10 +33,10 @@ function inject(popup) {
     const config = Object.values(popups).find(({ match }) => match.test(name));
     if (!config) return;
 
-    for (const href of config.css) {
+    for (const href of config.css ?? []) {
         injectStyle(doc, href);
     }
-    for (const src of config.js) {
+    for (const src of config.js ?? []) {
         injectScript(doc, src);
     }
 }

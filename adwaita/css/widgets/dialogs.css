@@ -39,14 +39,14 @@ html.client_chat_frame
             display: none !important;
         }
 
-        &:has(> .GenericConfirmDialog:not(._2TAQYpbxatDYN3Ex76KX5u):not(.q5OA-x6LcVkvtLCGp-8JC)),
+        &:has(> .GenericConfirmDialog:not(._8jrX85q9C0g-):not(.azDZZPJm-Gk-)),
         &:has(.CreateChatChannelDialog)
         {
             border-radius: var(--adw-alert-dialog-radius) !important;
         }
     }
 
-    .GenericConfirmDialog:not(._2TAQYpbxatDYN3Ex76KX5u):not(.q5OA-x6LcVkvtLCGp-8JC),
+    .GenericConfirmDialog:not(._8jrX85q9C0g-):not(.azDZZPJm-Gk-),
     .CreateChatChannelDialog
     {
         padding: 24px !important;
@@ -55,7 +55,7 @@ html.client_chat_frame
         -webkit-app-region: drag !important;
 
         .DialogHeader,
-        ._3vc5HYX7AEVTqXRYl2gm8
+        .XjNQny-hdKs-
         {
             display: block !important;
             padding: 0 !important;
@@ -78,8 +78,8 @@ html.client_chat_frame
 
         .DialogBody,
         .DialogBodyText,
-        .lwZMnZmiLvD1VehXW1dVf,
-        ._2Nmi6ONpGvLOgRE87Ky2MA
+        .Q0jCiW6f-r0-,
+        .jCSQoDIvbNc-
         {
             padding: 0 !important;
             margin: 8px 0 0 0 !important;
@@ -172,7 +172,7 @@ html.client_chat_frame
         }
 
         /* Destructive buttons */
-        div._7au1m_-ZIF7Hx_rCvrDfI /* Uninstall */
+        div.CIESWWtKfS0-  /* Uninstall */
         {
             button.DialogButton.Primary
             {
@@ -210,7 +210,7 @@ html.client_chat_frame
         z-index: 999;
     }
 
-    div#popup_target:has(div._1ENHEsrSLcTRtPQFl1F-wL.Maximized)::after
+    div#popup_target:has(div.q3O-Z2poN58-.Maximized)::after
     {
         border: 1px transparent solid;
     }
@@ -238,14 +238,14 @@ html.client_chat_frame
     }
 
     /* Web dialogs */
-    &.ModalDialogBody .PopupFullWindow:not(:has(._2sssIwe0duyIrFvat2oXzH)):not(:has(.FFIKUQ7BGKw6vO1voazlr)) .title-area
+    &.ModalDialogBody .PopupFullWindow:not(:has(.mORFK1ZCuIg-)):not(:has(.VkpmUf6R0uY-)) .title-area
     {
         height: 36px !important;
         min-height: 36px !important;
     }
 
-    &.ModalDialogBody .PopupFullWindow div.DialogContent.oHNgIzAySfCEOayCBwsg5,
-    &.ModalDialogBody .PopupFullWindow div.DialogContent._31Kkeb6BIUOVu8QL-dgtY-
+    &.ModalDialogBody .PopupFullWindow div.DialogContent.pVHSQ5VubKM-,
+    &.ModalDialogBody .PopupFullWindow div.DialogContent.OHqriWEZ3J0-
     {
         background: var(--adw-headerbar-bg) !important;
         padding: 1px !important;
@@ -253,16 +253,16 @@ html.client_chat_frame
     }
 
     /* News dialog footer */
-    div._1dkScx4uNaRq0A1SAI6ai4
+    div.AO5mAC9Fj8g-
     {
         display: none !important;
     }
 
     /* Shutdown dialog */
-    div._3StXNL1HvLIJMUxfaFLdX-
+    div.d3IjFXNid58-
     {
         &,
-        div._2Se5JD_UkWeIyaZiXXmxDD,
+        div.fb22o7-xTKE-,
         div.DialogContent
         {
             background: var(--adw-dialog-bg) !important;

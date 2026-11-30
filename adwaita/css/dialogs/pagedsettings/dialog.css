@@ -4,8 +4,8 @@
 }
 
 /* Paged dialog */
-div._2sssIwe0duyIrFvat2oXzH,
-div._2VY6HOZXxO2AsBaLssl0Uy
+div.mORFK1ZCuIg-,
+div.PKgMAKL-54s-
 {
     background: var(--adw-window-bg) !important;
     color: var(--adw-window-fg) !important;
@@ -26,8 +26,8 @@ div._2VY6HOZXxO2AsBaLssl0Uy
 }
 
 /* Sidebar */
-div._2kwFFHckg8jvnwJfg9-la8,
-div.xSTLmzylFJdIfak7ZdhuA
+div.OrbQbwXDhqM-,
+div.WGEaJmueUJc-
 {
     background: var(--adw-sidebar-bg) !important;
     color: var(--adw-sidebar-fg) !important;
@@ -37,8 +37,8 @@ div.xSTLmzylFJdIfak7ZdhuA
 }
 
 /* Sidebar items container */
-div._18QCu-7MTzd51UpVbYysDy,
-div.MWzjHR-uqa-svGrdXYfUl
+div.dJXaNmBy-Ag-,
+div.aj4L10-ztdM-
 {
     padding: 6px !important;
     margin: 0 !important;
@@ -58,9 +58,9 @@ div.MWzjHR-uqa-svGrdXYfUl
 }
 
 /* Sidebar item */
-div._1-vlriAtKYDViAEunue4VO,
-div._2YV0m3IRCNOoUV9YhJNFnV,
-div._1NqKTWvxtFgflRlqLTtv7e
+div.rB0bL-tvRQQ-,
+div.GW0ArmTPqBI-,
+div._37Np8Tty-3A-
 {
     height: 34px !important;
     line-height: 34px !important;
@@ -91,8 +91,8 @@ div._1NqKTWvxtFgflRlqLTtv7e
     }
 
     /* Selected */
-    &._2DpXjzK3WWsOtUWUrcuOG7,
-    &._1DfstUr4tIt3Jdt7Mrxfxo
+    &.mSrabfQ3MsQ-,
+    &._7tnBrOVeP24-
     {
         background: color-mix(in srgb, currentColor var(--adw-selected-opacity), transparent) !important;
         box-shadow: var(--adw-button-hc-outline) !important;
@@ -109,14 +109,14 @@ div._1NqKTWvxtFgflRlqLTtv7e
     }
 
     /* Disabled */
-    &.oUzYn48NLkHPRjiT8W86M
+    &.UKhzwGNpZmo-
     {
         opacity: 0.5 !important;
         pointer-events: none !important;
     }
 
     /* Icon */
-    div._1rD8X96FdnksZLvRRlEiCR
+    div.JQcvLkhr-Qg-
     {
         width: 16px !important;
         height: 16px !important;
@@ -130,20 +130,20 @@ div._1NqKTWvxtFgflRlqLTtv7e
     }
 
     /* Title */
-    div._2PPbMrzl8PKBwpkjYs9b0i
+    div.E3HjqSjUVtk-
     {
         padding: 0 !important;
     }
 }
 
 /* Chat group settings leave button */
-div._1NqKTWvxtFgflRlqLTtv7e
+div._37Np8Tty-3A-
 {
     margin: 6px !important;
 }
 
 /* Separator */
-div._1Hye7o1wYIfc9TE9QKRW4T
+div.hMFxgFd052k-
 {
     border: none !important;
     height: 1px !important;
@@ -152,9 +152,9 @@ div._1Hye7o1wYIfc9TE9QKRW4T
 }
 
 /* Content */
-div.CFTLX2wIKOK3hNV-fS7_V,
-div._3mf9BBKxhIVdrt6nIWBt4x,
-div._3t8HxXdv4QoWO7f3awdiCQ
+div.rLxoT9L8pa8-,
+div.P3mtQAa-3Iw-,
+div.PNnrjigc60E-
 {
     background: var(--adw-window-bg) !important;
     color: var(--adw-window-fg) !important;
@@ -163,10 +163,10 @@ div._3t8HxXdv4QoWO7f3awdiCQ
     overflow: hidden !important;
 }
 
-div.CFTLX2wIKOK3hNV-fS7_V > div.DialogContent_InnerWidth div.DialogHeader,
-div._2kwFFHckg8jvnwJfg9-la8 > div._2rjVTGz8aLvqOdz5v2gq5C,
-div.xSTLmzylFJdIfak7ZdhuA > span.uyoPtKbi4K01XGuYF5-C_,
-div._3t8HxXdv4QoWO7f3awdiCQ > div.e600t61ObcLA11pIZAVb9
+div.rLxoT9L8pa8- > div.DialogContent_InnerWidth div.DialogHeader,
+div.OrbQbwXDhqM- > div.HDo1-kQMln0-,
+div.WGEaJmueUJc- > span.mdeQw3IBiT0-,
+div.PNnrjigc60E- > div._3G23IHGAeMw-
 {
     box-sizing: border-box !important;
     height: 46px !important;
@@ -207,33 +207,33 @@ div._3t8HxXdv4QoWO7f3awdiCQ > div.e600t61ObcLA11pIZAVb9
     }
 }
 
-div._2kwFFHckg8jvnwJfg9-la8 > div._2rjVTGz8aLvqOdz5v2gq5C,
-div.xSTLmzylFJdIfak7ZdhuA > span.uyoPtKbi4K01XGuYF5-C_
+div.OrbQbwXDhqM- > div.HDo1-kQMln0-,
+div.WGEaJmueUJc- > span.mdeQw3IBiT0-
 {
     padding: 12px calc(var(--adw-windowcontrols-margin-left) + 6px) !important;
 }
 
-div.CFTLX2wIKOK3hNV-fS7_V > div.DialogContent_InnerWidth
+div.rLxoT9L8pa8- > div.DialogContent_InnerWidth
 {
     max-width: none !important;
     color: var(--adw-window-fg) !important;
 }
 
-div.CFTLX2wIKOK3hNV-fS7_V > div.DialogContent_InnerWidth > div.DialogBody
+div.rLxoT9L8pa8- > div.DialogContent_InnerWidth > div.DialogBody
 {
     display: flex !important;
     align-items: center !important;
 }
 
-div.CFTLX2wIKOK3hNV-fS7_V > div.DialogContent_InnerWidth > div.DialogBody > *
+div.rLxoT9L8pa8- > div.DialogContent_InnerWidth > div.DialogBody > *
 {
     width: var(--adw-pagedsettings-width);
 }
 
-div.CFTLX2wIKOK3hNV-fS7_V > div.DialogContent_InnerWidth > div.DialogBody,
-div._3t8HxXdv4QoWO7f3awdiCQ > div.e600t61ObcLA11pIZAVb9 + *:not(div._1cjXkI2JrN71BK7A2YXaYa),
-div._3t8HxXdv4QoWO7f3awdiCQ > div.e600t61ObcLA11pIZAVb9 + div._1cjXkI2JrN71BK7A2YXaYa + *,
-div._3t8HxXdv4QoWO7f3awdiCQ ._1PFRw63SmEC5gmtojKrml1
+div.rLxoT9L8pa8- > div.DialogContent_InnerWidth > div.DialogBody,
+div.PNnrjigc60E- > div._3G23IHGAeMw- + *:not(div._9lntNgxNKbc-),
+div.PNnrjigc60E- > div._3G23IHGAeMw- + div._9lntNgxNKbc- + *,
+div.PNnrjigc60E- .bCqt0HwGm10-
 {
     margin: 0 !important;
     padding: 12px 6px 24px 6px;
@@ -242,7 +242,7 @@ div._3t8HxXdv4QoWO7f3awdiCQ ._1PFRw63SmEC5gmtojKrml1
 }
 
 /* Chat: no permissions warning */
-div._3t8HxXdv4QoWO7f3awdiCQ > div.e600t61ObcLA11pIZAVb9 + div._1cjXkI2JrN71BK7A2YXaYa
+div.PNnrjigc60E- > div._3G23IHGAeMw- + div._9lntNgxNKbc-
 {
     background: color-mix(in srgb, var(--adw-banner) 30%, var(--adw-window-bg)) !important;
     color: var(--adw-window-fg) !important;
@@ -265,12 +265,12 @@ div._3t8HxXdv4QoWO7f3awdiCQ > div.e600t61ObcLA11pIZAVb9 + div._1cjXkI2JrN71BK7A2
 }
 
 /* Scroll shadow: containers */
-div.CFTLX2wIKOK3hNV-fS7_V > div.DialogContent_InnerWidth > div.DialogBody,
-div._18QCu-7MTzd51UpVbYysDy,
-div.MWzjHR-uqa-svGrdXYfUl,
-div._3t8HxXdv4QoWO7f3awdiCQ > div.e600t61ObcLA11pIZAVb9 + *:not(div._1cjXkI2JrN71BK7A2YXaYa),
-div._3t8HxXdv4QoWO7f3awdiCQ > div.e600t61ObcLA11pIZAVb9 + div._1cjXkI2JrN71BK7A2YXaYa + *,
-div._3t8HxXdv4QoWO7f3awdiCQ ._1PFRw63SmEC5gmtojKrml1
+div.rLxoT9L8pa8- > div.DialogContent_InnerWidth > div.DialogBody,
+div.dJXaNmBy-Ag-,
+div.aj4L10-ztdM-,
+div.PNnrjigc60E- > div._3G23IHGAeMw- + *:not(div._9lntNgxNKbc-),
+div.PNnrjigc60E- > div._3G23IHGAeMw- + div._9lntNgxNKbc- + *,
+div.PNnrjigc60E- .bCqt0HwGm10-
 {
     scrollbar-gutter: auto !important;
     padding-left: 6px !important;
@@ -299,7 +299,7 @@ div._3t8HxXdv4QoWO7f3awdiCQ ._1PFRw63SmEC5gmtojKrml1
 }
 
 /* Nested navigation */
-div.CFTLX2wIKOK3hNV-fS7_V > div.DialogContent_InnerWidth:has(> div.DialogBody > div.Panel div.DialogHeader)
+div.rLxoT9L8pa8- > div.DialogContent_InnerWidth:has(> div.DialogBody > div.Panel div.DialogHeader)
 {
     padding-top: 0 !important;
     margin-top: 46px !important;
@@ -324,7 +324,7 @@ div.CFTLX2wIKOK3hNV-fS7_V > div.DialogContent_InnerWidth:has(> div.DialogBody > 
         -webkit-app-region: drag !important;
 
         /* Back button */
-        button._3XdPuZMoLA5gthq09dqcSe
+        button.lR-4oId4ozA-
         {
             position: absolute !important;
             left: 6px !important;
