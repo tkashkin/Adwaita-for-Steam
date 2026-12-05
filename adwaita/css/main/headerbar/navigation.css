@@ -105,7 +105,6 @@ body.DesktopUI div.d6lC1DgobB8-
                     overflow: hidden !important;
                     text-overflow: ellipsis !important;
                     text-transform: none !important;
-                    /* transition: var(--adw-button-transition) !important; */
                     transition: none !important;
                     white-space: nowrap !important;
                     display: flex !important;
@@ -217,7 +216,6 @@ body.DesktopUI div.d6lC1DgobB8-
     }
 }
 
-/* Small window width - make buttons compact */
 @media (max-width: 1400px)
 {
     body.DesktopUI div.d6lC1DgobB8- div.AvYYV-KXj-0- div.TeJUR2Ktcfk- div._9i6wly5eFP8-
@@ -242,11 +240,22 @@ body.DesktopUI div.d6lC1DgobB8-
     }
 }
 
-/* Smaller window width - hide console button if it's visible */
 @media (max-width: 1200px)
 {
-    body.DesktopUI div.d6lC1DgobB8- div.AvYYV-KXj-0- div.TeJUR2Ktcfk- div._9i6wly5eFP8-:nth-of-type(5)
+    body.DesktopUI div.d6lC1DgobB8- div.AvYYV-KXj-0- div.TeJUR2Ktcfk-
     {
-        display: none !important;
+        -webkit-app-region: unset !important;
+        padding-left: var(--adw-windowcontrols-margin-left) !important;
+        padding-right: calc(var(--adw-windowcontrols-margin-right) + 40px) !important;
+
+        div._9i6wly5eFP8-
+        {
+            -webkit-app-region: no-drag !important;
+        }
+
+        div._9i6wly5eFP8-:nth-of-type(5)
+        {
+            display: none !important;
+        }
     }
 }
