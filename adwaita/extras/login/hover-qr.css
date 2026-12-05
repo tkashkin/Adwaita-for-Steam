@@ -1,7 +1,7 @@
 /* Show QR Login on Hover */
-body.DesktopUI .VZ6x_grhNkIYJG__jEEyp
+body.DesktopUI .nDeyaiwwOlE-
 {
-    ._2u8B99t9Tx_uGgP58AcGYT
+    .S5cukRF3668-
     {
         box-shadow: 0 0 16px 8px black !important;
         border-radius: var(--adw-card-radius) !important;
@@ -14,29 +14,29 @@ body.DesktopUI .VZ6x_grhNkIYJG__jEEyp
         visibility: hidden !important;
     }
 
-    .xlEVpBeYO1h2tOqErt9fj
+    .WrkY9vjgO-o-
     {
         border-radius: var(--adw-card-radius) !important;
         width: 250px !important;
         height: 250px !important;
     }
 
-    ._3wSeH3OorL-tMzwXL55smN
+    .Lw5H9Bgq0ww-
     {
         margin-left: 0 !important;
     }
 
-    ._3ToZQDL9M9IP5o2tIhKLxH
+    ._17vA1ePJ-dw-
     {
         display: flex !important;
         justify-content: center !important;
 
-        .XrYgea66b38RASmbI3PJo
+        .F2-23fRyFdg-
         {
             display: none !important;
         }
 
-        ._3pxTSyPhDmjNqXUYDIITS-
+        .l-m0O8YsKvg-
         {
             align-self: center !important;
 
@@ -54,7 +54,7 @@ body.DesktopUI .VZ6x_grhNkIYJG__jEEyp
 
         &:hover
         {
-            ._35Q-UW9L8wv2fkImoWScgQ ._2u8B99t9Tx_uGgP58AcGYT
+            .hYiUBswjB8E- .S5cukRF3668-
             {
                 visibility: visible !important;
                 opacity: 1 !important;
@@ -63,17 +63,18 @@ body.DesktopUI .VZ6x_grhNkIYJG__jEEyp
         }
     }
 
-    .ZHRZ8czyqs7NaNmv65ARI
+    .QV15rhpdkBI-
     {
         flex-direction: column !important;
     }
 
-    ._2v60tM463fW0V7GDe92E5f
+    .KE-CI3fCrt4-
     {
         width: 100% !important;
     }
 
-    ._3pxTSyPhDmjNqXUYDIITS-, ._35Q-UW9L8wv2fkImoWScgQ
+    .l-m0O8YsKvg-,
+    .hYiUBswjB8E-
     {
         -webkit-app-region: no-drag !important;
     }

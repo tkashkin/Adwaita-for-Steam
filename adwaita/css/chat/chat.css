@@ -1,3 +1,6 @@
+@import "messages.css";
+@import "sidebar.css";
+
 html.client_chat_frame
 {
     body
@@ -147,12 +150,8 @@ html.client_chat_frame
         display: none !important;
     }
 
-    div[class*="contextmenu_contextMenuItem_"] div.persona_menu_descriptor,
-    div.pFo3kQOzrl9qVLPXXGIMp div.persona_menu_descriptor,
-    div._1n7Wloe5jZ6fSuvV18NNWI div.persona_menu_descriptor,
-    div[class*="contextmenu_contextMenuItem_"] div.persona_menu_dnd_descriptor,
-    div.pFo3kQOzrl9qVLPXXGIMp div.persona_menu_dnd_descriptor,
-    div._1n7Wloe5jZ6fSuvV18NNWI div.persona_menu_dnd_descriptor
+    div._76JQCA2LSJ0- div.persona_menu_descriptor,
+    div._76JQCA2LSJ0- div.persona_menu_dnd_descriptor
     {
         display: none !important;
     }

@@ -1,22 +1,53 @@
-const scripts = [
-    ["SP Desktop_", ["/adwaita/js/main/main.js"]],
-    ["friendslist_", ["/adwaita/js/chat/chat.js"]],
-    ["PopupWindow_", ["/adwaita/js/main/popup.js"]]
-];
+const popups = {
+    main: {
+        match: /^SP Desktop(?:_.*)?$/,
+        css: ["/adwaita/css/main/main.css"],
+        js: ["/adwaita/js/main/main.js"]
+    },
+    chat: {
+        match: /^friendslist(?:_.*)?$/,
+        css: ["/adwaita/css/chat/chat.css"],
+        js: ["/adwaita/js/chat/chat.js"]
+    },
+    login: {
+        match: /^SP DesktopLoginWindow(?:_.*)?$/,
+        css: ["/adwaita/css/dialogs/login.css"]
+    },
+    dialogs: {
+        match: /^PopupWindow_.*$/,
+        css: ["/adwaita/css/dialogs/dialogs.css"],
+        js: ["/adwaita/js/dialogs/dialogs.js"]
+    }
+};
 
 function inject(popup) {
-    for (const [prefix, sources] of scripts) {
-        if (!popup.m_strName.startsWith(prefix)) continue;
-        for (const src of sources) {
-            injectScript(popup.m_popup.document, src)
-        }
-        return;
+    const doc = popup?.m_popup?.document;
+    if (!doc?.head) return;
+    if (popup.browser_info?.m_eUIMode === 4) return;
+
+    const name = popup.m_strName ?? "";
+    const config = Object.values(popups).find(({ match }) => match.test(name));
+    if (!config) return;
+
+    for (const href of config.css ?? []) {
+        injectStyle(doc, href);
+    }
+    for (const src of config.js ?? []) {
+        injectScript(doc, src);
     }
 }
 
+function injectStyle(doc, href) {
+    const url = new URL(href, doc.baseURI).href;
+    const stylesheets = doc.querySelectorAll('link[rel~="stylesheet"]');
+    if ([...stylesheets].some(link => link.href === url)) return;
+    doc.head.append(Object.assign(doc.createElement("link"), { rel: "stylesheet", href: url }));
+}
+
 function injectScript(doc, src) {
-    if ([...doc.scripts].some(s => s.src === src)) return;
-    doc.head.append(Object.assign(doc.createElement("script"), { type: "module", src }));
+    const url = new URL(src, doc.baseURI).href;
+    if ([...doc.scripts].some(script => script.src === url)) return;
+    doc.head.append(Object.assign(doc.createElement("script"), { type: "module", src: url }));
 }
 
 function waitForKey(object, key, callback, interval = 100) {

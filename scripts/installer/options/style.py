@@ -1,15 +1,13 @@
-#!/usr/bin/env python3
-
-from pathlib import Path
-from argparse import _ArgumentGroup, Namespace
+from argparse import Namespace, _ArgumentGroup
 from dataclasses import dataclass
+from pathlib import Path
 
 from ..consts import *
-
 from ..utils.args import *
 from ..utils.css import *
 from ..utils.log import *
 from ..utils.os_settings import *
+
 
 @dataclass
 class AdwStyle(AdwParsedOptionGroup):

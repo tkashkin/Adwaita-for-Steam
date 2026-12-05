@@ -1,7 +1,5 @@
-#!/usr/bin/env python3
-
-import sys
 import logging
+import sys
 
 ADW_LOG_STEP = logging.INFO + 1
 ADW_LOG_SUCCESS = logging.INFO + 2

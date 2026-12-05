@@ -1,8 +1,6 @@
-#!/usr/bin/env python3
-
+import os
 import subprocess
 import sys
-import os
 from typing import Any
 
 match sys.platform:

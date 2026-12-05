@@ -111,7 +111,6 @@ cd Adwaita-for-Steam
 | `--windowcontrols-layout` |       | `auto`, `gnome`, `pantheon`, `kde`, `windows`, `macos`, or a custom layout string                                                     | `auto`    | Choose the button placement.<br/>Custom layouts use the GNOME format, e.g. `close,minimize:maximize`.                    |
 | `--extra`                 | `-e`  | One or more extras (see `--list-options`)                                                                                             | None      | Enable optional tweaks such as UI customizations.                                                                        |
 | `--custom-css`            |       | Path to a CSS file                                                                                                                    | None      | Load additional user CSS after the theme.                                                                                |
-| `--no-optimize`           |       |                                                                                                                                       | Disabled  | Skip CSS bundling and minification (useful for development).                                                             |
 | `--uninstall`             |       |                                                                                                                                       | Disabled  | Remove the skin from the selected Steam directories.                                                                     |
 
 

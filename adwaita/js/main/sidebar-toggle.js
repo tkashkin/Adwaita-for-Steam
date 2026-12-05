@@ -37,5 +37,5 @@ function setupSidebarToggle(id, sidebar, toggleParent = "&", scrimParent = "&") 
     });
 }
 
-setupSidebarToggle("library-gamelist", "div._3x1HklzyDs4TEjACrRO2tB", "div._2TKEazUUS3TlniZfpc8OOe");
-setupSidebarToggle("library-details", "div._2aor4XVOYzN1PBSREk0UbO", "div._1-9sir4j_KQiMqdkZjQN0u", null)
+setupSidebarToggle("library-gamelist", "div.jsz9DAW75D8-", "div.OMX-rn-oGME-");
+setupSidebarToggle("library-details", "div.LcjeGTqjtIs-", "div.vhl-71y9Fbg-", null)
