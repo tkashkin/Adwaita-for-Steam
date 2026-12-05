@@ -17,10 +17,6 @@ const popups = {
         match: /^PopupWindow_.*$/,
         css: ["/adwaita/css/dialogs/dialogs.css"],
         js: ["/adwaita/js/dialogs/dialogs.js"]
-    },
-    menus: {
-        match: /^(?:contextmenu_.*|(?!MainMenu|QuickAccess).*(?:Menu|Supernav)(?:_uid[0-9]+)?)$/,
-        css: ["/adwaita/css/menus/menus.css"]
     }
 };
 
@@ -63,8 +59,6 @@ function waitForKey(object, key, callback, interval = 100) {
 }
 
 waitForKey(globalThis, "g_PopupManager", popupManager => {
+    popupManager.GetPopups().forEach(inject);
     popupManager.AddPopupCreatedCallback(inject);
-    for (const popup of popupManager.GetPopups()) {
-        inject(popup);
-    }
 });

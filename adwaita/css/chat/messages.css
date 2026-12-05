@@ -37,7 +37,7 @@ html.client_chat_frame
                             right: 0;
                             top: 0;
                             bottom: 0;
-                            background: linear-gradient(to right, rgba(var(--adw-window-bg-rgb), 1), rgba(var(--adw-window-bg-rgb), 0) 8px, rgba(var(--adw-window-bg-rgb), 0) calc(100% - 8px), rgba(var(--adw-window-bg-rgb), 1)) !important;
+                            background: linear-gradient(to right, var(--adw-window-bg), transparent 8px, transparent calc(100% - 8px), var(--adw-window-bg)) !important;
                             z-index: 10;
                             pointer-events: none;
                         }
@@ -70,14 +70,15 @@ html.client_chat_frame
                             &::after
                             {
                                 content: "";
-                                background: rgba(var(--adw-headerbar-fg-rgb), 0.2) !important;
+                                background: currentColor !important;
                                 position: absolute !important;
                                 right: -3px !important;
                                 top: 4px !important;
                                 bottom: 4px !important;
                                 width: 1px !important;
-                                opacity: 1 !important;
+                                opacity:  0.2 !important;
                                 transition: opacity var(--adw-transition) !important;
+                                pointer-events: none !important;
                             }
 
                             &::before, &:last-of-type::after

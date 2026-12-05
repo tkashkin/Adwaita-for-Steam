@@ -194,8 +194,10 @@ html.client_chat_frame
     }
 
     /* Outline */
-    #popup_target::after,
-    .FullModalOverlay .ModalPosition_Content::after
+    #popup_target:not(.ContextMenuPopupBody > *, .eb4wYo7KjI4-)::after,
+    #popup_target.eb4wYo7KjI4- .q3O-Z2poN58-:not(.Maximized)::after,
+    .FullModalOverlay .ModalPosition_Content::after,
+    .nDeyaiwwOlE-::after
     {
         content: "";
         position: absolute;
@@ -208,11 +210,6 @@ html.client_chat_frame
         border: 1px var(--adw-window-outline) solid;
         border-radius: inherit;
         z-index: 999;
-    }
-
-    div#popup_target:has(div.q3O-Z2poN58-.Maximized)::after
-    {
-        border: 1px transparent solid;
     }
 
     .ModalPosition_TopBar,

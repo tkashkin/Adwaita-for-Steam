@@ -1,17 +1,22 @@
-body.DesktopUI div._5vCM-W9orgY-
+body.DesktopUI
 {
-    background: none !important;
+    div._5vCM-W9orgY-
+    {
+        background: none !important;
+    }
 
     div.Ts7QPz3pNsA-
     {
         border: none !important;
     }
 
+    div.TXy-10KDkrU-,  /* WebView connection error */
     div._5UPRr10HRlY-, /* Offline mode warning */
     div.Mt-q5bmB8q4-,  /* Non-Steam game */
     div.htWNfomNmC8-,  /* No activity */
     div.Tiqk0vlNIMw-   /* No community content */
     {
+        background: none !important;
         border: none !important;
         display: flex !important;
         flex-direction: column !important;
@@ -21,7 +26,7 @@ body.DesktopUI div._5vCM-W9orgY-
         margin: 0 !important;
         padding: 24px !important;
         text-align: center !important;
-        color: var(--adw-popover-fg) !important;
+        color: var(--adw-window-fg) !important;
         font-family: var(--adw-text-font) !important;
         text-transform: none !important;
         letter-spacing: normal !important;
@@ -38,7 +43,8 @@ body.DesktopUI div._5vCM-W9orgY-
             mask: center / 64px no-repeat;
         }
 
-        &._5UPRr10HRlY-::before
+        &._5UPRr10HRlY-::before,
+        &.TXy-10KDkrU-::before
         {
             content: "";
             mask-image: var(--adw-icon-offline);
@@ -67,7 +73,7 @@ body.DesktopUI div._5vCM-W9orgY-
             color: var(--adw-window-fg) !important;
             background: color-mix(in srgb, var(--adw-window-fg) var(--adw-button-bg-opacity), transparent) !important;
             border-radius: var(--adw-button-pill-radius) !important;
-            box-shadow: var(--adw-card-outline-last) !important;
+            box-shadow: var(--adw-button-hc-outline) !important;
             border: none !important;
             width: fit-content !important;
             height: 44px !important;
@@ -117,6 +123,23 @@ body.DesktopUI div._5vCM-W9orgY-
             {
                 content: none !important;
             }
+        }
+    }
+
+    div.dMLrXEM5FyI-
+    {
+        margin: 0 !important;
+        background: var(--adw-window-bg) !important;
+
+        div.bD7jFVGE26I-
+        {
+            color: inherit !important;
+            font-family: inherit !important;
+            text-transform: inherit !important;
+            letter-spacing: inherit !important;
+            font-size: inherit !important;
+            font-weight: inherit !important;
+            line-height: inherit !important;
         }
     }
 }

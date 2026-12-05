@@ -24,7 +24,6 @@ html.client_chat_frame
     /* Context menus and dropdowns */
     .JFSzUCtMXFw-,
     .AWM2T-sfNd0-._DialogInputContainer,
-    ._1S6CCCQlcTTAAHh3LMTLh1,
     .mT9IdiktM58- .AWM2T-sfNd0-._DialogInputContainer,
     .YdiQsZuXg2E-,
     .vm3RsfjZ-6o-,
@@ -157,8 +156,8 @@ html.client_chat_frame
         margin-top: calc(var(--adw-menu-padding) * -1) !important;
     }
 
-    ._1S6CCCQlcTTAAHh3LMTLh1 > .AWM2T-sfNd0-._DialogInputContainer,
-    .DialogMenuPosition > .AWM2T-sfNd0-._DialogInputContainer
+    .DialogMenuPosition > .AWM2T-sfNd0-._DialogInputContainer,
+    .JFSzUCtMXFw- > .YdiQsZuXg2E-
     {
         border: none !important;
         border-radius: 0 !important;
@@ -175,14 +174,50 @@ html.client_chat_frame
         margin-left: -18px !important;
     }
 
-    &.ContextMenuPopupBody
+    /* Separate popup windows */
+    &.ContextMenuPopupBody,
+    & > body.ContextMenuPopupBody.friendsui-container
     {
         background: var(--adw-popover-bg) !important;
         border-radius: 0 !important;
 
+        &.adw-rounded-menu
+        {
+            background: transparent !important;
+
+            & > #popup_target
+            {
+                background: var(--adw-popover-bg) !important;
+                border-radius: var(--adw-menu-radius) !important;
+                clip-path: inset(0 0 max(0px, 100% - 100vh) round var(--adw-menu-radius)) !important;
+                overflow: clip !important;
+            }
+        }
+
+        &::after
+        {
+            content: "";
+            position: fixed;
+            inset: 0;
+            box-sizing: border-box;
+            color: var(--adw-popover-fg);
+            border: 1px solid var(--adw-popover-border);
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        &.adw-rounded-menu::after
+        {
+            border-radius: var(--adw-menu-radius);
+        }
+
+        .JFSzUCtMXFw- > .n2n5yuvfD-s-
+        {
+            background: none !important;
+        }
+
         .JFSzUCtMXFw-,
         .AWM2T-sfNd0-._DialogInputContainer,
-        ._1S6CCCQlcTTAAHh3LMTLh1,
         .mT9IdiktM58- .AWM2T-sfNd0-._DialogInputContainer,
         .YdiQsZuXg2E-,
         .vm3RsfjZ-6o-,
@@ -196,29 +231,21 @@ html.client_chat_frame
             margin: 0 !important;
         }
 
-        .YdiQsZuXg2E-
+        .YdiQsZuXg2E-,
+        .JFSzUCtMXFw- > .n2n5yuvfD-s-
         {
             padding: var(--adw-menu-padding) !important;
         }
     }
 
-
     &.ContextMenuPopupBody
     {
-        /* MenuPopup */
-        .YdiQsZuXg2E-
-        {
-            border: none !important;
-            padding: var(--adw-menu-padding) !important;
-        }
-
         .AWM2T-sfNd0-.vm3RsfjZ-6o-
         {
             border: none !important;
             padding: var(--adw-menu-padding) !important;
             min-width: 100% !important;
         }
-
 
         /* Notifications */
         .xplDJzQRG2A-,
