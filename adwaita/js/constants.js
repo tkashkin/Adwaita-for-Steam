@@ -1,0 +1,43 @@
+export const PopupFlags = Object.freeze({
+    None: 0,
+    Minimized: 0x1,
+    Hidden: 0x2,
+    TooltipHint: 0x4,
+    NoTaskbarIcon: 0x8,
+    Resizable: 0x10,
+    NoScalePosition: 0x20,
+    NoScaleSize: 0x40,
+    Maximized: 0x80,
+    Composited: 0x100,
+    NotFocusable: 0x200,
+    FullScreen: 0x400,
+    Fullscreen_Exclusive: 0x800,
+    ApplyBrowserScaleToDimensions: 0x1000,
+    AlwaysOnTop: 0x2000,
+    NoWindowShadow: 0x4000,
+    NoMinimize: 0x8000,
+    PopUpMenuHint: 0x10000,
+    IgnoreSavedSize: 0x20000,
+    NoRoundedCorners: 0x40000,
+    ForceRoundedCorners: 0x80000,
+    OverrideRedirect: 0x100000,
+    IgnoreSteamDisplayScale: 0x200000,
+    TransparentParentWindow: 0x400000,
+    DisableDPIScale: 0x800000,
+    ForceBrowserVisible: 0x1000000,
+    NoWindowTransitions: 0x2000000,
+    StartBelowSplash: 0x4000000,
+    SharedTexture: 0x8000000
+});
+
+export const UIMode = Object.freeze({
+    Unknown: -1,
+    VGUI: 0,
+    Tenfoot: 1,
+    Mobile: 2,
+    Web: 3,
+    GamePadUI: 4,
+    MobileChat: 5,
+    EmbeddedClient: 6,
+    DesktopUI: 7
+});

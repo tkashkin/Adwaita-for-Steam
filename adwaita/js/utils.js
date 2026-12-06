@@ -1,3 +1,9 @@
+const configModule = await import("../config.js").catch(error => {
+    console.warn("Adwaita-for-Steam JS config unavailable: ", error);
+    return null;
+});
+export const config = configModule?.default ?? null;
+
 export function waitForElement(selector, parent = document.body) {
     const existing = parent.querySelector(selector);
     if (existing) return Promise.resolve(existing);
@@ -79,4 +85,16 @@ export function observeChildren(parent, selector, callback) {
     });
     observer.observe(parent, { childList: true });
     return observer;
+}
+
+export function waitForKey(object, key, callback, interval = 100) {
+    if (Object.hasOwn(object, key) && object[key] != null) {
+        callback(object[key]);
+    } else {
+        setTimeout(() => waitForKey(object, key, callback, interval), interval);
+    }
+}
+
+export function waitForPopupManager(callback) {
+    waitForKey(globalThis, "g_PopupManager", callback);
 }

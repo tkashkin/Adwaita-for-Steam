@@ -6,7 +6,7 @@
     --adw-menu-item-radius: 9px;
     --adw-menu-item-padding: 0 12px;
 
-    --adw-popover-border: rgba(0, 0, 0, 0.14);
+    --adw-popover-outline: rgba(0, 0, 0, 0.14);
     --adw-popover-shadow: 0 1px 5px 1px rgba(0, 0, 0, 0.09), 0 2px 14px 3px rgba(0, 0, 0, 0.05);
 
     --adw-tooltip-bg: rgba(0, 0, 6, 0.8);
@@ -14,7 +14,7 @@
 
     @media (prefers-contrast: more)
     {
-        --adw-popover-border: color-mix(in srgb, currentColor var(--adw-border-opacity), transparent);
+        --adw-popover-outline: color-mix(in srgb, currentColor var(--adw-border-opacity), transparent);
     }
 }
 
@@ -35,8 +35,8 @@ html.client_chat_frame
         padding: var(--adw-menu-padding) !important;
         margin: 0 !important;
         box-sizing: border-box !important;
-        border: 1px var(--adw-popover-border) solid !important;
-        box-shadow: var(--adw-popover-shadow) !important;
+        border: none !important;
+        box-shadow: inset 0 0 0 1px var(--adw-popover-outline), var(--adw-popover-shadow) !important;
         transition: none !important;
         contain: layout paint !important;
 
@@ -183,14 +183,41 @@ html.client_chat_frame
 
         &.adw-rounded-menu
         {
+            --adw-rounded-menu-shadow-margin-top: 9px;
+            --adw-rounded-menu-shadow-margin-right: 11px;
+            --adw-rounded-menu-shadow-margin-bottom: 13px;
+            --adw-rounded-menu-shadow-margin-left: 11px;
             background: transparent !important;
+
+            &.adw-rounded-menu-dropdown
+            {
+                --adw-rounded-menu-shadow-margin-top: 0px;
+            }
 
             & > #popup_target
             {
                 background: var(--adw-popover-bg) !important;
+                max-height: 100vh !important;
                 border-radius: var(--adw-menu-radius) !important;
-                clip-path: inset(0 0 max(0px, 100% - 100vh) round var(--adw-menu-radius)) !important;
-                overflow: clip !important;
+                overflow: hidden !important;
+            }
+
+            &.adw-rounded-menu-shadow
+            {
+                & > #popup_target
+                {
+                    position: relative !important;
+                    top: var(--adw-rounded-menu-shadow-margin-top) !important;
+                    margin-left: var(--adw-rounded-menu-shadow-margin-left) !important;
+                    margin-right: var(--adw-rounded-menu-shadow-margin-right) !important;
+                    max-height: calc(100vh - var(--adw-rounded-menu-shadow-margin-top) - var(--adw-rounded-menu-shadow-margin-bottom)) !important;
+                }
+
+                &::after
+                {
+                    inset: var(--adw-rounded-menu-shadow-margin-top) var(--adw-rounded-menu-shadow-margin-right) var(--adw-rounded-menu-shadow-margin-bottom) var(--adw-rounded-menu-shadow-margin-left);
+                    box-shadow: inset 0 0 0 1px var(--adw-popover-outline), var(--adw-popover-shadow);
+                }
             }
         }
 
@@ -201,7 +228,7 @@ html.client_chat_frame
             inset: 0;
             box-sizing: border-box;
             color: var(--adw-popover-fg);
-            border: 1px solid var(--adw-popover-border);
+            box-shadow: inset 0 0 0 1px var(--adw-popover-outline);
             pointer-events: none;
             z-index: 9999;
         }
