@@ -5,7 +5,8 @@
 
 body.DesktopUI div.Rt1W3uXgXFk-
 {
-    padding-right: var(--adw-library-details-sidebar-width) !important;
+    --adw-library-details-sidebar-space: var(--adw-library-details-sidebar-width);
+    padding-right: var(--adw-library-details-sidebar-space) !important;
 }
 
 body.DesktopUI div.Rt1W3uXgXFk- div.LcjeGTqjtIs-
@@ -15,7 +16,7 @@ body.DesktopUI div.Rt1W3uXgXFk- div.LcjeGTqjtIs-
     z-index: 10 !important;
     top: 0 !important;
     bottom: 0 !important;
-    right: 0 !important;
+    right: var(--adw-library-details-sidebar-right, 0px) !important;
     margin: 0 !important;
     width: var(--adw-library-details-sidebar-width) !important;
     box-sizing: border-box !important;
@@ -27,6 +28,11 @@ body.DesktopUI div.Rt1W3uXgXFk- div.LcjeGTqjtIs-
     padding: 8px calc(8px - var(--adw-local-scrollbar-size)) 0 8px !important;
     animation: --adw-local-scrollbar-size forwards !important;
     animation-timeline: scroll(y self) !important;
+
+    &[data-overlayscrollbars]
+    {
+        animation: none !important;
+    }
 
     div.pPDrGEY0Zu4-
     {
@@ -1300,6 +1306,15 @@ body.DesktopUI div.Rt1W3uXgXFk- div.LcjeGTqjtIs-
     }
 }
 
+body.DesktopUI div.Rt1W3uXgXFk- div.LcjeGTqjtIs- + .adw-scrollbar-slot
+{
+    left: auto;
+    right: var(--adw-library-details-sidebar-right, 0px);
+    width: var(--adw-library-details-sidebar-width);
+    color: var(--adw-sidebar-fg);
+    z-index: 11;
+}
+
 body.DesktopUI.adw-sidebar-toggle
 {
     div.sVA9AvgOey4- div.Rt1W3uXgXFk-
@@ -1325,13 +1340,9 @@ body.DesktopUI.adw-sidebar-toggle
     {
         div.Rt1W3uXgXFk-
         {
-            padding-right: calc(var(--adw-library-details-sidebar-width) * var(--adw-library-details-sidebar-open)) !important;
+            --adw-library-details-sidebar-space: calc(var(--adw-library-details-sidebar-width) * var(--adw-library-details-sidebar-open));
 
-            div.LcjeGTqjtIs-
-            {
-                right: calc((var(--adw-library-details-sidebar-width) + 1px) * (var(--adw-library-details-sidebar-open) - 1)) !important;
-                z-index: 10 !important;
-            }
+            --adw-library-details-sidebar-right: calc((var(--adw-library-details-sidebar-width) + 1px) * (var(--adw-library-details-sidebar-open) - 1));
         }
 
         & > div.d6lC1DgobB8- > div.oLRWSnXHl10- > div.vhl-71y9Fbg- > input.adw-sidebar-toggle

@@ -1,13 +1,12 @@
-import { observeElements } from "../utils.js";
+import { observeElements } from "../utils/utils.js";
 
-const LAUNCH_OPTIONS_INPUT = ".mORFK1ZCuIg- .DialogLabelledControlsSection > .GtIfhcGyDJI- + div input.DialogInput[aria-describedby]";
 const setInputValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
 
 function toSingleLineCommand(value) {
     return value.replace(/\n/g, " ");
 }
 
-observeElements(LAUNCH_OPTIONS_INPUT, input => {
+observeElements(".mORFK1ZCuIg- .DialogLabelledControlsSection > .GtIfhcGyDJI- + div input.DialogInput[aria-describedby]", input => {
     if (input.hidden) return;
 
     const textarea = Object.assign(document.createElement("textarea"), {

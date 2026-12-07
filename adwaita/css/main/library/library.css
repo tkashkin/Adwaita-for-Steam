@@ -1,5 +1,20 @@
 body.DesktopUI
 {
+    div.CejrUD0B-k8- > div.xOfwJtO8ewM-,
+    div.Ts7QPz3pNsA- > div.kBw3oxuz7a0-
+    {
+        &,
+        & + .adw-scrollbar-slot
+        {
+            color: var(--adw-window-fg) !important;
+        }
+
+        & + .adw-scrollbar-slot
+        {
+            z-index: 2;
+        }
+    }
+
     div._5vCM-W9orgY-
     {
         background: none !important;

@@ -1,5 +1,5 @@
-import { PopupFlags, UIMode } from "../constants.js";
-import { waitForPopupManager } from "../utils.js";
+import { PopupFlags, UIMode } from "../utils/constants.js";
+import { waitForPopupManager } from "../utils/utils.js";
 
 const HEADER_DROPDOWN_TITLE = /(?: Supernav| Root Menu)$|^(?:Account|Notifications) Menu$/;
 const NO_SHADOW_MARGIN = { left: 0, right: 0, top: 0, bottom: 0 };

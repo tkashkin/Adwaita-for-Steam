@@ -12,6 +12,24 @@ body.DesktopUI div.Rt1W3uXgXFk-
     div.shMQ9aPAAXY-
     {
         background: none !important;
+        color: var(--adw-window-fg) !important;
+
+        &.RNf0uXjyRKw-[data-overlayscrollbars]
+        {
+            overflow: hidden !important;
+
+            & + .adw-scrollbar-slot
+            {
+                display: none;
+            }
+        }
+    }
+
+    > div.shMQ9aPAAXY- + .adw-scrollbar-slot
+    {
+        right: var(--adw-library-details-sidebar-space, 0px);
+        color: var(--adw-window-fg);
+        z-index: 2;
     }
 
     /* Intermediate containers */

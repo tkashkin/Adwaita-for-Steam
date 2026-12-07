@@ -1,5 +1,5 @@
-import { UIMode } from "../constants.js";
-import { waitForPopupManager } from "../utils.js";
+import { UIMode } from "../utils/constants.js";
+import { injectScript, injectStyle, waitForPopupManager } from "../utils/utils.js";
 
 const popups = {
     main: {
@@ -38,19 +38,6 @@ function inject(popup) {
     for (const src of config.js ?? []) {
         injectScript(doc, src);
     }
-}
-
-function injectStyle(doc, href) {
-    const url = new URL(href, doc.baseURI).href;
-    const stylesheets = doc.querySelectorAll('link[rel~="stylesheet"]');
-    if ([...stylesheets].some(link => link.href === url)) return;
-    doc.head.append(Object.assign(doc.createElement("link"), { rel: "stylesheet", href: url }));
-}
-
-function injectScript(doc, src) {
-    const url = new URL(src, doc.baseURI).href;
-    if ([...doc.scripts].some(script => script.src === url)) return;
-    doc.head.append(Object.assign(doc.createElement("script"), { type: "module", src: url }));
 }
 
 waitForPopupManager(popupManager => {

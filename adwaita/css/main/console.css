@@ -1,6 +1,21 @@
 body.DesktopUI div.P2OaKYhATRA-
 {
+    --adw-console-input-height: 34px;
+    --adw-console-input-padding: 6px;
+    position: relative;
     background: var(--adw-view-bg) !important;
+
+    > div.zyhchQBIQVY- + .adw-scrollbar-slot
+    {
+        bottom: calc(var(--adw-console-input-height) + 2 * var(--adw-console-input-padding));
+        z-index: 2;
+    }
+
+    > div.zyhchQBIQVY-,
+    > div.zyhchQBIQVY- + .adw-scrollbar-slot
+    {
+        color: var(--adw-view-fg) !important;
+    }
 
     &,
     pre,
@@ -30,7 +45,7 @@ body.DesktopUI div.P2OaKYhATRA-
     /* Input */
     form.lEwG05yo1I0-
     {
-        padding: 6px !important;
+        padding: var(--adw-console-input-padding) !important;
         margin: 0 !important;
 
         input.Tc09HSDHyqU-
@@ -40,7 +55,7 @@ body.DesktopUI div.P2OaKYhATRA-
             border-radius: var(--adw-button-radius) !important;
             background: color-mix(in srgb, currentColor var(--adw-button-bg-opacity), transparent) !important;
             box-shadow: none !important;
-            height: 34px !important;
+            height: var(--adw-console-input-height) !important;
             line-height: 34px !important;
             transition: var(--adw-button-transition) !important;
 

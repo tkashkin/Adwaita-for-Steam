@@ -225,6 +225,7 @@ div.rLxoT9L8pa8- > div.DialogContent_InnerWidth > div.DialogBody
     align-items: center !important;
 }
 
+/* Center the page content within the full-width scroll viewport. */
 div.rLxoT9L8pa8- > div.DialogContent_InnerWidth > div.DialogBody > *
 {
     width: var(--adw-pagedsettings-width);
@@ -264,6 +265,54 @@ div.PNnrjigc60E- > div._3G23IHGAeMw- + div._9lntNgxNKbc-
     }
 }
 
+div.dJXaNmBy-Ag-,
+div.aj4L10-ztdM-,
+div.rLxoT9L8pa8- > div.DialogContent_InnerWidth > div.DialogBody,
+div.rLxoT9L8pa8- div.ReactVirtualized__Grid.z6xWEMiBypQ-
+{
+    &[data-overlayscrollbars]
+    {
+        anchor-name: var(--adw-dialog-scrollbar-anchor, --adw-dialog-page-scrollbar-viewport);
+    }
+
+    & + .adw-scrollbar-slot
+    {
+        --adw-scrollbar-anchor: var(--adw-dialog-scrollbar-anchor, --adw-dialog-page-scrollbar-viewport);
+        --adw-scrollbar-slot-inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+        color: var(--adw-window-fg);
+        z-index: 3;
+    }
+}
+
+div.dJXaNmBy-Ag-,
+div.aj4L10-ztdM-
+{
+    &,
+    & + .adw-scrollbar-slot
+    {
+        --adw-dialog-scrollbar-anchor: --adw-dialog-nav-scrollbar-viewport;
+    }
+
+    & + .adw-scrollbar-slot
+    {
+        color: var(--adw-sidebar-fg);
+    }
+}
+
+.rLxoT9L8pa8- .ReactVirtualized__Grid.z6xWEMiBypQ-
+{
+    &,
+    & + .adw-scrollbar-slot
+    {
+        --adw-dialog-scrollbar-anchor: --adw-storage-scrollbar-viewport;
+    }
+}
+
+.PopupFullWindow > .DialogMenuPosition.vBujnFG7jC4-[data-overlayscrollbars]
+{
+    position: absolute !important;
+}
+
 /* Scroll shadow: containers */
 div.rLxoT9L8pa8- > div.DialogContent_InnerWidth > div.DialogBody,
 div.dJXaNmBy-Ag-,
@@ -281,6 +330,11 @@ div.PNnrjigc60E- .bCqt0HwGm10-
     position: relative !important;
     overflow-x: hidden !important;
     overflow-y: auto !important;
+
+    &[data-overlayscrollbars]
+    {
+        animation: none !important;
+    }
 
     /* Scroll shadow: background overlays */
     &::before

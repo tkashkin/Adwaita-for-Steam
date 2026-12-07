@@ -143,11 +143,25 @@ div.-RwMs73Mz64-.ciraVRYHgg0-
 /* gamelist_Container */
 div.lg6-cwV02aQ-
 {
+    position: relative;
+
+    .ReactVirtualized__Grid + .adw-scrollbar-slot
+    {
+        color: var(--adw-sidebar-fg);
+        z-index: 2;
+    }
+
     div.ReactVirtualized__Grid
     {
+        color: var(--adw-sidebar-fg) !important;
         padding: 6px 0 !important;
         animation: --adw-local-scrollbar-size forwards !important;
         animation-timeline: scroll(y self) !important;
+
+        &[data-overlayscrollbars]
+        {
+            animation: none !important;
+        }
 
         div.ReactVirtualized__Grid__innerScrollContainer > div
         {

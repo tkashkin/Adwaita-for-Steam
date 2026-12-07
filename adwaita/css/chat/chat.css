@@ -10,6 +10,40 @@ html.client_chat_frame
         --adw-local-sidebar-bg: var(--adw-window-bg);
     }
 
+    .FriendsListContent > .friendlistListContainer,
+    .ChatRoomListContainerParent > .chatRoomListContainer,
+    .ChatHistoryContainer > .chatHistoryScroll
+    {
+        &[data-overlayscrollbars]
+        {
+            anchor-name: var(--adw-scrollbar-anchor);
+        }
+
+        & + .adw-scrollbar-slot
+        {
+            --adw-scrollbar-slot-inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+            z-index: 3;
+        }
+    }
+
+    .FriendsListContent > .friendlistListContainer,
+    .FriendsListContent > .friendlistListContainer + .adw-scrollbar-slot
+    {
+        --adw-scrollbar-anchor: --adw-friends-scrollbar-viewport;
+    }
+
+    .ChatRoomListContainerParent > .chatRoomListContainer,
+    .ChatRoomListContainerParent > .chatRoomListContainer + .adw-scrollbar-slot
+    {
+        --adw-scrollbar-anchor: --adw-group-chats-scrollbar-viewport;
+    }
+
+    .ChatHistoryContainer > .chatHistoryScroll,
+    .ChatHistoryContainer > .chatHistoryScroll + .adw-scrollbar-slot
+    {
+        --adw-scrollbar-anchor: --adw-chat-history-scrollbar-viewport;
+    }
+
     .title-area
     {
         height: 46px !important;
