@@ -1,21 +1,14 @@
-#!/usr/bin/env python3
+import sys
+from pprint import pformat
 
-from pprint import pp, pformat
-
-from .consts import *
-
-from .utils.args import *
-from .utils.css import *
-from .utils.fs import *
-from .utils.js import *
-from .utils.log import *
-from .utils.os_settings import *
-
+from .options.colors import *
 from .options.general import *
 from .options.style import *
-from .options.colors import *
 from .options.windowcontrols import *
-import sys
+from .utils.fs import *
+from .utils.js import AdwJSConfigBuilder
+from .utils.patcher import AdwPatcher
+
 
 class AdwInstaller:
     _logger: logging.Logger
@@ -69,44 +62,39 @@ class AdwInstaller:
             target.update()
             match general.action:
                 case AdwInstallAction.INSTALL:
-                    if self._install(target, general.optimize, general.patch_js):
+                    if self._install(target):
                         changes += 1
 
                 case AdwInstallAction.UNINSTALL:
                     if self._uninstall(target):
                         changes += 1
         if changes:
+            directories = "directory" if changes == 1 else "directories"
             match general.action:
                 case AdwInstallAction.INSTALL:
-                    success(f"Installed to {changes} {"directory" if changes == 1 else "directories"} successfully")
+                    success(f"Installed to {changes} {directories} successfully")
 
                 case AdwInstallAction.UNINSTALL:
-                    success(f"Uninstalled from {changes} {"directory" if changes == 1 else "directories"} successfully")
+                    success(f"Uninstalled from {changes} {directories} successfully")
         else:
             info("No changes made")
 
-    def _install(self, target: AdwInstallTarget, optimize: bool, patch_js: bool) -> bool:
+    def _install(self, target: AdwInstallTarget) -> bool:
         style: AdwStyle = self._options["style"] # type: ignore
         try:
             step(f"Installing to \"{target.root}\"")
             if not target.is_valid:
                 warning(f"Directory \"{target.root}\" does not exist or is not a valid Steam directory, skipping")
                 return False
-            if target.is_v3_installed:
-                warning("Previous version of the skin is installed, cleaning up")
-                target.skin_v3_libraryroot_css.unlink(missing_ok=True)
-                (target.css_dir / "library.original.css").replace(target.css_dir / "library.css")
             info("Copying skin directory")
             copy_dir(ADW_ROOT, target.skin_dir)
             if style.custom_css and style.custom_css.is_file():
                 copy_file(style.custom_css, target.skin_custom_css)
-            info("Patching and configuring skin")
-            AdwCSSBuilder(self._css).patch(target, optimize)
-            if patch_js:
-                info("Patching library.js")
-                AdwJSPatcher().patch(target, self._options)
-            else:
-                AdwJSPatcher().remove_patch(target)
+            info("Generating skin configuration")
+            AdwCSSConfigBuilder(self._css).build(target)
+            AdwJSConfigBuilder(self._options).build(target)
+            info("Patching index.html")
+            AdwPatcher().patch(target)
             success(f"Installed to \"{target.root}\" successfully")
             return True
         except Exception as err:
@@ -119,16 +107,11 @@ class AdwInstaller:
             if not target.is_installed:
                 warning(f"Not installed to \"{target.root}\", skipping")
                 return False
-            if target.is_v3_installed:
-                warning("Previous version of the skin was installed, cleaning up")
-                target.skin_v3_libraryroot_css.unlink(missing_ok=True)
-            info("Restoring original styles")
-            for file in ADW_PATCH_FILES.values():
-                (target.css_dir / file.with_suffix(".original.css")).replace(target.css_dir / file)
-            info("Removing JS patch")
-            AdwJSPatcher().remove_patch(target)
-            info("Removing skin directory")
-            shutil.rmtree(target.skin_dir)
+            info("Restoring index.html")
+            AdwPatcher().unpatch(target)
+            if target.skin_dir.is_dir():
+                info("Removing skin directory")
+                shutil.rmtree(target.skin_dir)
             success(f"Uninstalled from \"{target.root}\" successfully")
             return True
         except Exception as err:

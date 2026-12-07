@@ -1,17 +1,13 @@
-#!/usr/bin/env python3
-
-from pprint import pp, pformat
-from argparse import _ArgumentGroup, Namespace
+from argparse import Namespace, _ArgumentGroup
 from dataclasses import dataclass, field
 from enum import StrEnum
 
 from ..consts import *
-
 from ..utils.args import *
 from ..utils.css import *
-from ..utils.js import *
 from ..utils.log import *
 from ..utils.os_settings import *
+from ..utils.patcher import AdwPatcher
 
 match sys.platform:
     case "linux":
@@ -43,46 +39,32 @@ class AdwInstallTarget:
     root: Path
     is_valid: bool
     is_installed: bool
-    is_v3_installed: bool
 
     steamui_dir: Path = field(repr=False)
-    css_dir: Path = field(repr=False)
+    entrypoint: Path = field(repr=False)
     skin_dir: Path = field(repr=False)
     skin_config_css: Path = field(repr=False)
     skin_config_js: Path = field(repr=False)
     skin_custom_css: Path = field(repr=False)
-    skin_v3_libraryroot_css: Path = field(repr=False)
 
     def __init__(self, root: Path):
         self.root = root.expanduser().resolve()
         self.steamui_dir = self.root / "steamui"
-        self.css_dir = self.steamui_dir / "css"
+        self.entrypoint = self.steamui_dir / "index.html"
         self.skin_dir = self.steamui_dir / ADW_ROOT
         self.skin_config_css = self.skin_dir / "config.css"
         self.skin_config_js = self.skin_dir / "config.js"
         self.skin_custom_css = self.skin_dir / "custom.css"
-        self.skin_v3_libraryroot_css = self.steamui_dir / "libraryroot.custom.css"
         self.update()
 
     def update(self):
-        patch_files = [self.css_dir / f for f in ADW_PATCH_FILES.values()]
-        self.is_valid = self.css_dir.is_dir() and all(f.is_file() for f in patch_files)
-        self.is_installed = False
-        self.is_v3_installed = self.skin_v3_libraryroot_css.is_file()
-        if self.is_valid and self.skin_dir.is_dir():
-            for file in patch_files:
-                with file.open(encoding="utf-8") as patch_css:
-                    header = patch_css.readline(max(len(ADW_PATCH_HEADER), len(ADW_PATCH_HEADER_V3))).strip()
-                    self.is_installed = self.is_installed or header in [ADW_PATCH_HEADER, ADW_PATCH_HEADER_V3]
-                    self.is_v3_installed = self.is_v3_installed or header == ADW_PATCH_HEADER_V3
-                    if self.is_installed and self.is_v3_installed: break
+        self.is_valid = self.steamui_dir.is_dir() and self.entrypoint.is_file()
+        self.is_installed = self.is_valid and AdwPatcher().is_patched(self)
 
 @dataclass
 class AdwGeneral(AdwParsedOptionGroup):
     action: AdwInstallAction
     targets: list[AdwInstallTarget]
-    optimize: bool
-    patch_js: bool
     debug: bool
     list_options: bool
 
@@ -102,13 +84,7 @@ class AdwGeneralOptions(AdwOptionGroup):
         args.add_argument(
             "--no-optimize",
             dest="optimize",
-            help="skip CSS bundling and minification",
-            action="store_false"
-        )
-        args.add_argument(
-            "--no-js",
-            dest="patch_js",
-            help="disable JavaScript patches",
+            help="accepted for compatibility (CSS is loaded directly)",
             action="store_false"
         )
         args.add_argument(
@@ -146,8 +122,6 @@ class AdwGeneralOptions(AdwOptionGroup):
         return AdwGeneral(
             action=AdwInstallAction.UNINSTALL if args.uninstall else AdwInstallAction.INSTALL,
             targets=self._resolve_targets(args.target),
-            optimize=args.optimize,
-            patch_js=args.patch_js,
             debug=args.debug,
             list_options=args.list_options
         )

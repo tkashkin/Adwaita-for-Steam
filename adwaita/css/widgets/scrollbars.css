@@ -49,6 +49,108 @@ html.client_chat_frame ::-webkit-scrollbar-thumb:active
     background: color-mix(in srgb, currentColor 40%, var(--adw-scrollbar-bg)) !important;
 }
 
+.adw-scrollbar-slot
+{
+    position: absolute;
+    position-anchor: var(--adw-scrollbar-anchor, auto);
+    inset: var(--adw-scrollbar-slot-inset, 0);
+    pointer-events: none;
+}
+
+.adw-scrollbar-slot > .os-scrollbar,
+[data-overlayscrollbars] > .os-scrollbar
+{
+    --adw-scrollbar-expanded-width: 8px;
+    --adw-scrollbar-expanded-margin: 8px;
+    --adw-scrollbar-width: 3px;
+    --adw-scrollbar-edge-margin: 3px;
+    --adw-scrollbar-track-bg: transparent;
+    --adw-scrollbar-track-bg-hover: color-mix(in srgb, currentColor 10%, transparent);
+    --os-size: calc(var(--adw-scrollbar-expanded-width) + var(--adw-scrollbar-expanded-margin));
+    --os-padding-axis: 9px;
+    --os-handle-border-radius: 99px;
+    --os-handle-min-size: 40px;
+    --os-handle-bg: color-mix(in srgb, currentColor 20%, transparent);
+    --os-handle-bg-hover: color-mix(in srgb, currentColor 40%, transparent);
+    --os-handle-bg-active: color-mix(in srgb, currentColor 60%, transparent);
+    --os-handle-perpendicular-size: var(--adw-scrollbar-width);
+    --os-handle-perpendicular-size-hover: var(--adw-scrollbar-width);
+    --os-handle-perpendicular-size-active: var(--adw-scrollbar-width);
+    --adw-scrollbar-outline-color: light-dark(white, rgb(0 0 12 / 95%));
+    --adw-scrollbar-outline-opacity: 35%;
+
+    @media (prefers-contrast: more)
+    {
+        --adw-scrollbar-track-bg-hover: color-mix(in srgb, currentColor 25%, transparent);
+        --os-handle-bg: color-mix(in srgb, currentColor 40%, transparent);
+        --os-handle-bg-hover: color-mix(in srgb, currentColor 60%, transparent);
+        --os-handle-bg-active: currentColor;
+        --adw-scrollbar-outline-opacity: 60%;
+    }
+
+    &:hover,
+    &:active
+    {
+        --adw-scrollbar-width: var(--adw-scrollbar-expanded-width);
+        --adw-scrollbar-edge-margin: var(--adw-scrollbar-expanded-margin);
+        --adw-scrollbar-track-bg: var(--adw-scrollbar-track-bg-hover);
+        --adw-scrollbar-outline-opacity: 60%;
+
+        @media (prefers-contrast: more)
+        {
+            --adw-scrollbar-outline-opacity: 100%;
+        }
+    }
+
+    /* The hit area ends at the expanded trough's inner edge. The trough moves within it. */
+    > .os-scrollbar-track
+    {
+        pointer-events: auto;
+
+        &::before
+        {
+            border-radius: 99px;
+            background: var(--adw-scrollbar-track-bg);
+            pointer-events: none;
+            transition: inset 200ms linear, background-color 200ms linear;
+        }
+    }
+
+    .os-scrollbar-handle
+    {
+        box-shadow: 0 0 0 1px color-mix(in srgb, var(--adw-scrollbar-outline-color) var(--adw-scrollbar-outline-opacity), transparent);
+        transition: width 200ms linear, height 200ms linear, margin 200ms linear, background-color 200ms linear, box-shadow 200ms linear;
+    }
+
+    &.os-scrollbar-vertical
+    {
+        .os-scrollbar-track::before
+        {
+            left: calc(100% - var(--adw-scrollbar-edge-margin) - var(--adw-scrollbar-width));
+            right: var(--adw-scrollbar-edge-margin);
+        }
+
+        .os-scrollbar-handle
+        {
+            margin-right: var(--adw-scrollbar-edge-margin);
+        }
+    }
+
+    &.os-scrollbar-horizontal
+    {
+        .os-scrollbar-track::before
+        {
+            top: calc(100% - var(--adw-scrollbar-edge-margin) - var(--adw-scrollbar-width));
+            bottom: var(--adw-scrollbar-edge-margin);
+        }
+
+        .os-scrollbar-handle
+        {
+            margin-bottom: var(--adw-scrollbar-edge-margin);
+        }
+    }
+}
+
 @keyframes --adw-local-scrollbar-size
 {
     0%, to

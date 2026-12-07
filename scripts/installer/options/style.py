@@ -1,15 +1,13 @@
-#!/usr/bin/env python3
-
-from pathlib import Path
-from argparse import _ArgumentGroup, Namespace
+from argparse import Namespace, _ArgumentGroup
 from dataclasses import dataclass
+from pathlib import Path
 
 from ..consts import *
-
 from ..utils.args import *
 from ..utils.css import *
 from ..utils.log import *
 from ..utils.os_settings import *
+
 
 @dataclass
 class AdwStyle(AdwParsedOptionGroup):
@@ -21,12 +19,13 @@ class AdwStyle(AdwParsedOptionGroup):
         imports = []
 
         for extra in self.extras:
-            imports.append(
-                AdwCSSImport(
-                    file=ADW_EXTRAS / f"{extra}.css",
-                    comment=f"Extra: {extra}"
+            if extra not in ADW_JS_EXTRAS and (ADW_EXTRAS_DIR / f"{extra}.css").is_file():
+                imports.append(
+                    AdwCSSImport(
+                        file=ADW_EXTRAS / f"{extra}.css",
+                        comment=f"Extra: {extra}"
+                    )
                 )
-            )
 
         imports.append(
             AdwCSSImport(
@@ -97,7 +96,7 @@ class AdwStyleOptions(AdwOptionGroup):
 
     @staticmethod
     def _find_extras() -> list[str]:
-        return sorted(["/".join(e.parts[2:]).removesuffix(".css") for e in ADW_EXTRAS_DIR.glob("*/*.css")])
+        return sorted(ADW_JS_EXTRAS + ["/".join(e.parts[2:]).removesuffix(".css") for e in ADW_EXTRAS_DIR.glob("*/*.css")])
 
     @staticmethod
     def _find_fonts() -> list[str]:

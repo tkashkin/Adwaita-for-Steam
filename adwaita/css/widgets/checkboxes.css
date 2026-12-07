@@ -18,11 +18,10 @@ body.DesktopUI,
 html.client_chat_frame
 {
     div.DialogCheckbox_Container,
-    div._1Qku5jMXBi5-wawzqY1kzG,
-    div._2ULTJEgaq0SZefVsQLCQ6B,
-    div._2qURXDJ4ZtfSVOesDk7A73,
-    div.bTuHD5QOYlrI7ljo-zst7,
-    div._2cCWZqqqazcW4NU2qo0MR9
+    div._9ehBJOSNpjY-,
+    div.uN7xbjFDPCU-,
+    div.qpvu2cGFiSY-,
+    div.bTuHD5QOYlrI7ljo-zst7
     {
         -webkit-app-region: no-drag !important;
         cursor: var(--adw-cursor-pointer) !important;
@@ -31,8 +30,7 @@ html.client_chat_frame
         --adw-checkbox-overlay: transparent;
 
         div.DialogCheckbox,
-        div.LBS7IDpob52Sb4ZoKobh0,
-        div._2yqO16VrJmXTQtsz8EQTY9
+        div._0O9XQ4NvNgg-
         {
             width: 20px !important;
             min-width: 20px !important;
@@ -66,8 +64,7 @@ html.client_chat_frame
                 outline-offset: 1px !important;
             }
 
-            div._28MB9LhS2kVTalIp0NHDv4,
-            div._2golWWWeCDL9Veo3SWc54h,
+            div.GHsuNp6HqyY-,
             svg
             {
                 display: none !important;
@@ -99,11 +96,10 @@ html.client_chat_frame
         }
 
         /* Checked */
-        &:has(.Active, ._28MB9LhS2kVTalIp0NHDv4, ._2golWWWeCDL9Veo3SWc54h)
+        &:has(.Active, .GHsuNp6HqyY-)
         {
             div.DialogCheckbox,
-            div.LBS7IDpob52Sb4ZoKobh0,
-            div._2yqO16VrJmXTQtsz8EQTY9
+            div._0O9XQ4NvNgg-
             {
                 background-color: var(--adw-accent-bg) !important;
                 color: var(--adw-accent-fg) !important;

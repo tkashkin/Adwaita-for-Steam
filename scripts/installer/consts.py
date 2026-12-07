@@ -1,7 +1,5 @@
-#!/usr/bin/env python3
-
-from pathlib import Path
 from datetime import datetime
+from pathlib import Path
 
 ADW_ROOT = Path("adwaita")
 ADW_CUSTOM = Path("custom")
@@ -16,9 +14,14 @@ ADW_EXTRAS_DIR = ADW_ROOT / ADW_EXTRAS
 ADW_FONTS_DIR = ADW_ROOT / ADW_FONTS
 ADW_WINDOWCONTROLS_DIR = ADW_ROOT / ADW_WINDOWCONTROLS
 
+ADW_JS_EXTRAS = [
+    "general/no-rounded-menus"
+]
+
 ADW_VERSION = (ADW_ROOT / "VERSION").read_text()
 
-ADW_PATCH_HEADER_V3 = "/*patched*/"
-ADW_PATCH_HEADER = "/* Adwaita-for-Steam */"
-ADW_PATCH_VERSION_HEADER = f"/* Version: {ADW_VERSION} */"
-ADW_PATCH_INSTALLATION_DATE_HEADER = f"/* Installed at: {datetime.now():%Y-%m-%d %H:%M:%S} */"
+ADW_CONFIG_HEADER = (
+    "/* Adwaita-for-Steam */\n"
+    f"/* Version: {ADW_VERSION} */\n"
+    f"/* Installed at: {datetime.now():%Y-%m-%d %H:%M:%S} */\n"
+)
