@@ -4,6 +4,26 @@ const configModule = await import("../../config.js").catch(error => {
 });
 export const config = configModule?.default ?? null;
 
+export function getSharedJSContext(start = globalThis) {
+    const visited = new Set();
+    for (let context = start; context && !visited.has(context);) {
+        visited.add(context);
+        try {
+            if (context.document?.title === "SharedJSContext") return context;
+        } catch {}
+        try {
+            context = context.opener;
+        } catch {
+            return null;
+        }
+    }
+    return null;
+}
+
+export function localize(token, fallback) {
+    return getSharedJSContext()?.LocalizationManager?.LocalizeString?.(token) ?? fallback;
+}
+
 function selectorList(selectors) {
     if (!Array.isArray(selectors)) return selectors;
     return selectors.length ? selectors.join(", ") : ":not(*)";

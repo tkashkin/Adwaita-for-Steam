@@ -3,6 +3,7 @@ from pprint import pformat
 
 from .options.colors import *
 from .options.general import *
+from .options.library import AdwLibraryOptions
 from .options.style import *
 from .options.windowcontrols import *
 from .utils.fs import *
@@ -38,6 +39,7 @@ class AdwInstaller:
     def _parse_args(self):
         args = AdwArgsParser(
             general=AdwGeneralOptions(),
+            library=AdwLibraryOptions(),
             style=AdwStyleOptions(),
             colors=AdwColorOptions(),
             windowcontrols=AdwWindowControlsOptions()

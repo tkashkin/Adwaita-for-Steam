@@ -1,5 +1,38 @@
+@import "sidebar/sidebar.css";
+
+@import "home/home.css";
+@import "collections/collections.css";
+@import "details/details.css";
+@import "downloads/downloads.css";
+
 body.DesktopUI
 {
+    /* Compatibility icons */
+    svg.a35PT523a6E-
+    {
+        color: currentColor !important;
+
+        &.OEfyf7kPPCY-
+        {
+            color: var(--adw-success) !important;
+        }
+
+        &.Exxr5jAR-ig-
+        {
+            color: var(--adw-warning) !important;
+        }
+
+        &.rYhIiaUDL3A-
+        {
+            color: var(--adw-error) !important;
+        }
+
+        &.pLa4qNp59Zk-
+        {
+            color: var(--adw-accent) !important;
+        }
+    }
+
     div.CejrUD0B-k8- > div.xOfwJtO8ewM-,
     div.Ts7QPz3pNsA- > div.kBw3oxuz7a0-
     {

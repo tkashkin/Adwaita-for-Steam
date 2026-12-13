@@ -216,6 +216,8 @@ body.DesktopUI div.vkanknXlxnc- div.E6FHi-jyiIw-
                 div.j4kcKP5ri18-
                 {
                     opacity: 1 !important;
+                    color-scheme: dark !important;
+                    color: var(--adw-button-osd-fg) !important;
                     background: var(--adw-button-osd-bg) !important;
                     border: 1px color-mix(in srgb, currentColor var(--adw-border-opacity), transparent) solid !important;
                     border-radius: calc(var(--adw-card-radius) - 4px) !important;

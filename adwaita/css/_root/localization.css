@@ -1,6 +1,5 @@
 /**
- * Custom localized strings.
- * Some of the strings are copied from `steamui/steamui_*-json.js`.
+ * Some strings are copied from Steam client bundles
  *
  * Steam supported languages: https://partner.steamgames.com/doc/store/localization/languages
  */
@@ -8,134 +7,173 @@
 :root
 {
     --adw-string-nav-profile: "Profile";
+    --adw-string-compatibility-title: "Compatibility";
+}
+
+:root:lang(ar)
+{
+    --adw-string-nav-profile: "الملف الشخصي";
+    --adw-string-compatibility-title: "التوافق";
 }
 
 :root:lang(bg)
 {
     --adw-string-nav-profile: "Профил";
+    --adw-string-compatibility-title: "Съвместимост";
 }
 
 :root:lang(cs)
 {
     --adw-string-nav-profile: "Profil";
+    --adw-string-compatibility-title: "Kompatibilita";
 }
 
 :root:lang(da)
 {
     --adw-string-nav-profile: "Profil";
+    --adw-string-compatibility-title: "Kompatibilitet";
 }
 
 :root:lang(de)
 {
     --adw-string-nav-profile: "Profil";
+    --adw-string-compatibility-title: "Kompatibilität";
 }
 
 :root:lang(el)
 {
     --adw-string-nav-profile: "Προφίλ";
+    --adw-string-compatibility-title: "Συμβατότητα";
 }
 
 :root:lang(es), :root:lang(es-419)
 {
     --adw-string-nav-profile: "Perfil";
+    --adw-string-compatibility-title: "Compatibilidad";
 }
 
 :root:lang(fi)
 {
     --adw-string-nav-profile: "Profiili";
+    --adw-string-compatibility-title: "Yhteensopivuus";
 }
 
 :root:lang(fr)
 {
     --adw-string-nav-profile: "Profil";
+    --adw-string-compatibility-title: "Compatibilité";
 }
 
 :root:lang(hu)
 {
     --adw-string-nav-profile: "Profil";
+    --adw-string-compatibility-title: "Kompatibilitás";
 }
 
 :root:lang(id)
 {
     --adw-string-nav-profile: "Profil";
+    --adw-string-compatibility-title: "Kompatibilitas";
 }
 
 :root:lang(it)
 {
     --adw-string-nav-profile: "Profilo";
+    --adw-string-compatibility-title: "Compatibilità";
 }
 
 :root:lang(ja)
 {
     --adw-string-nav-profile: "プロフィール";
+    --adw-string-compatibility-title: "互換性";
 }
 
 :root:lang(ko)
 {
     --adw-string-nav-profile: "프로필";
+    --adw-string-compatibility-title: "호환성";
+}
+
+:root:lang(ms)
+{
+    --adw-string-nav-profile: "Profil";
+    --adw-string-compatibility-title: "Keserasian";
 }
 
 :root:lang(nl)
 {
     --adw-string-nav-profile: "Profiel";
+    --adw-string-compatibility-title: "Compatibiliteit";
 }
 
 :root:lang(no)
 {
     --adw-string-nav-profile: "Profil";
+    --adw-string-compatibility-title: "Kompatibilitet";
 }
 
 :root:lang(pl)
 {
     --adw-string-nav-profile: "Profil";
+    --adw-string-compatibility-title: "Zgodność";
 }
 
 :root:lang(pt), :root:lang(pt-BR)
 {
     --adw-string-nav-profile: "Perfil";
+    --adw-string-compatibility-title: "Compatibilidade";
 }
 
 :root:lang(ro)
 {
     --adw-string-nav-profile: "Profil";
+    --adw-string-compatibility-title: "Compatibilitate";
 }
 
 :root:lang(ru)
 {
     --adw-string-nav-profile: "Профиль";
+    --adw-string-compatibility-title: "Совместимость";
 }
 
 :root:lang(sv)
 {
     --adw-string-nav-profile: "Profil";
+    --adw-string-compatibility-title: "Kompatibilitet";
 }
 
 :root:lang(th)
 {
     --adw-string-nav-profile: "โปรไฟล์";
+    --adw-string-compatibility-title: "ความเข้ากันได้";
 }
 
 :root:lang(tr)
 {
     --adw-string-nav-profile: "Profil";
+    --adw-string-compatibility-title: "Uyumluluk";
 }
 
 :root:lang(uk)
 {
     --adw-string-nav-profile: "Профіль";
+    --adw-string-compatibility-title: "Сумісність";
 }
 
-:root:lang(vn)
+:root:lang(vi), :root:lang(vn)
 {
     --adw-string-nav-profile: "Hồ sơ";
+    --adw-string-compatibility-title: "Tương thích";
 }
 
 :root:lang(zh), :root:lang(zh-CN)
 {
     --adw-string-nav-profile: "个人资料";
+    --adw-string-compatibility-title: "兼容性";
 }
 
 :root:lang(zh-TW)
 {
     --adw-string-nav-profile: "個人檔案";
+    --adw-string-compatibility-title: "相容性";
 }

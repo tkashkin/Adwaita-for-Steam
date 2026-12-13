@@ -1,3 +1,7 @@
+@import "buttons.css";
+@import "menu.css";
+@import "navigation.css";
+
 body.DesktopUI
 {
     /* steamdesktop_InitContainer */
@@ -211,6 +215,49 @@ body.DesktopUI
             div.TNVPWMxhRBU-
             {
                 padding: 8px 0 !important;
+            }
+
+            /* Download progress */
+            div.IV8SieACeB4-
+            {
+                font-family: var(--adw-text-font) !important;
+
+                /* Status and percentage */
+                div.YQHoANSSMEg-,
+                div.sGrwv4qpe-Y-
+                {
+                    color: var(--adw-window-fg) !important;
+                    font-size: var(--adw-text-title3-size) !important;
+                    font-weight: var(--adw-text-title3-weight) !important;
+                    letter-spacing: normal !important;
+                    text-transform: none !important;
+                }
+
+                /* Time remaining and transfer size */
+                div._83DwccKUtl0-,
+                div.dGvAsbe00mo-
+                {
+                    color: color-mix(in srgb, var(--adw-window-fg) var(--adw-dim-label-opacity), transparent) !important;
+                    font-size: var(--adw-text-subtitle-size) !important;
+                    font-weight: var(--adw-text-subtitle-weight) !important;
+                    letter-spacing: normal !important;
+
+                    span.xc4nVc5X5Eo-
+                    {
+                        color: inherit !important;
+                    }
+                }
+
+                /* Progress track and fill */
+                div.R6oXMSWz2-g-
+                {
+                    background-color: color-mix(in srgb, var(--adw-window-fg) var(--adw-trough-opacity), transparent) !important;
+                }
+
+                div.i8tHCRfrNVg-
+                {
+                    background-color: var(--adw-accent-bg) !important;
+                }
             }
 
             /* Spinner */

@@ -1,7 +1,12 @@
+@import "header.css";
+@import "sidebar.css";
+@import "activity.css";
+
+@import "dialogs/compatibility.css";
+
 :root
 {
     --adw-library-details-max-width: 860px;
-    --adw-library-details-hero-image-height: 300px;
 }
 
 body.DesktopUI div.Rt1W3uXgXFk-
@@ -52,7 +57,7 @@ body.DesktopUI div.Rt1W3uXgXFk-
     div.tBc3IiNaaho-
     {
         height: var(--adw-library-details-hero-image-height) !important;
-        margin-top: var(--adw-library-details-header-height) !important;
+        margin-top: var(--adw-library-details-hero-top-gap) !important;
         background: var(--adw-view-bg) !important;
         color: var(--adw-view-fg) !important;
 
@@ -115,7 +120,8 @@ body.DesktopUI div.Rt1W3uXgXFk-
             bottom: 0;
             z-index: 1;
             border-radius: inherit;
-            box-shadow: inset 0 1px 0 0 color-mix(in srgb, currentColor var(--adw-border-opacity), transparent), inset 0 -1px 0 0 color-mix(in srgb, currentColor var(--adw-border-opacity), transparent);
+            box-shadow: inset 0 var(--adw-library-details-hero-top-outline, 1px) 0 0 color-mix(in srgb, currentColor var(--adw-border-opacity), transparent),
+                        inset 0 -1px 0 0 color-mix(in srgb, currentColor var(--adw-border-opacity), transparent);
             pointer-events: none;
         }
     }

@@ -1,0 +1,9 @@
+body.DesktopUI div.Rt1W3uXgXFk-
+{
+    --adw-library-details-banner-offset: calc(-1 * var(--adw-library-details-hero-image-height));
+    --adw-library-details-hero-top-gap: 0px;
+    --adw-library-details-hero-top-outline: 0px;
+    --adw-library-details-play-bar-rewind: 0px;
+    --adw-library-details-play-bar-bottom-gap: 0px;
+    --adw-library-details-header-overlay-rewind: var(--adw-library-details-header-height);
+}

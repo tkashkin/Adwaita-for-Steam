@@ -1,0 +1,17 @@
+body.DesktopUI div.Rt1W3uXgXFk-
+{
+    --adw-library-details-header-padding-block: 16px;
+    --adw-library-details-header-height: 200px;
+    --adw-library-details-empty-header-height: 128px;
+    --adw-library-details-header-title-offset: 16px;
+    --adw-library-details-play-button-width: 170px;
+    --adw-library-details-play-button-top: 26px;
+    --adw-library-details-deck-compat-width: 170px;
+
+    div.tDK2Pg6-zpk-
+    {
+        --adw-library-details-play-button-left: auto;
+        --adw-library-details-play-button-right: var(--adw-library-details-menu-space);
+        --adw-library-details-title-action-space: calc(var(--adw-library-details-play-button-width) + var(--adw-library-details-menu-space));
+    }
+}

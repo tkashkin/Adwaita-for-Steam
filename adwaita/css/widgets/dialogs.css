@@ -234,6 +234,12 @@ html.client_chat_frame
         background: var(--adw-dialog-bg) !important;
     }
 
+    /* Overlay popup */
+    &._68Ebf3RFJvI-
+    {
+        background: none !important;
+    }
+
     /* Web dialogs */
     &.ModalDialogBody .PopupFullWindow:not(:has(.mORFK1ZCuIg-)):not(:has(.VkpmUf6R0uY-)) .title-area
     {

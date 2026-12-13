@@ -358,7 +358,8 @@ html.client_chat_frame
     /* Tooltips */
     .sT2QLMTaLYc-,
     .DfVfulWxy6w-,
-    .hIwvrdeTkyw-
+    .hIwvrdeTkyw-,
+    .DeckVerifiedModalDialogClient .recharts-tooltip-wrapper > .ZXpki9wJyL0-
     {
         background: var(--adw-tooltip-bg) !important;
         color: var(--adw-tooltip-fg) !important;

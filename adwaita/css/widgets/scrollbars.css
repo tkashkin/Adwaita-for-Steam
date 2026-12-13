@@ -102,7 +102,6 @@ html.client_chat_frame ::-webkit-scrollbar-thumb:active
         }
     }
 
-    /* The hit area ends at the expanded trough's inner edge. The trough moves within it. */
     > .os-scrollbar-track
     {
         pointer-events: auto;

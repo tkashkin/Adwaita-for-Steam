@@ -1,0 +1,9 @@
+body.DesktopUI div.Rt1W3uXgXFk-
+{
+    --adw-library-details-banner-offset: var(--adw-library-details-header-height);
+    --adw-library-details-hero-top-gap: var(--adw-library-details-header-height);
+    --adw-library-details-hero-top-outline: 1px;
+    --adw-library-details-play-bar-rewind: calc(var(--adw-library-details-header-height) + var(--adw-library-details-hero-image-height));
+    --adw-library-details-play-bar-bottom-gap: var(--adw-library-details-hero-image-height);
+    --adw-library-details-header-overlay-rewind: var(--adw-library-details-play-bar-rewind);
+}

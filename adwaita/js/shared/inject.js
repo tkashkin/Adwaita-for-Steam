@@ -17,7 +17,7 @@ const popups = {
         css: ["/adwaita/css/dialogs/login.css"]
     },
     dialogs: {
-        match: /^PopupWindow_.*$/,
+        match: /^(?:PopupWindow|ChatRoomGroupSettings)(?:_.*)?$/,
         css: ["/adwaita/css/dialogs/dialogs.css"],
         js: ["/adwaita/js/dialogs/dialogs.js"]
     }

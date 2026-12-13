@@ -5,6 +5,7 @@ ADW_ROOT = Path("adwaita")
 ADW_CUSTOM = Path("custom")
 
 ADW_COLORTHEMES = Path("colorthemes")
+ADW_CSS = Path("css")
 ADW_EXTRAS = Path("extras")
 ADW_FONTS = Path("fonts")
 ADW_WINDOWCONTROLS = Path("windowcontrols")

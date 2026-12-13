@@ -1,35 +1,73 @@
-:root
-{
-    --adw-library-details-header-height: 240px;
-    --adw-library-details-header-play-button-width: 170px;
-    --adw-library-details-deck-compat-width: 170px;
-}
-
 body.DesktopUI div.Rt1W3uXgXFk-
 {
+    --adw-library-details-header-padding: 16px;
+    --adw-library-details-banner-height: 46px;
+    --adw-library-details-hero-image-height: 300px;
+    --adw-library-details-play-button-height: 44px;
+    --adw-library-details-deck-compat-gap: 8px;
+
+    /* Empty play bar */
+    &:not(:has(div.DX26wbzR1iU-)),
+    &:has(div.DX26wbzR1iU-:empty),
+    &:has(div._1U-YrJoaZK4-:empty)
+    {
+        --adw-library-details-header-height: var(--adw-library-details-empty-header-height);
+
+        div.-gmqfyWnoYk-
+        {
+            display: none !important;
+        }
+    }
+
+    /* Menu buttons - 44px each with an 8px gap */
+    div.tDK2Pg6-zpk-
+    {
+        --adw-library-details-menu-space: 52px;
+
+        &:has(div.bmNe8VVYDpk-)
+        {
+            --adw-library-details-menu-space: 104px;
+        }
+    }
+
     /* Content */
     div.tDK2Pg6-zpk-
     {
         /* Inline play bar */
         div.xs-pwV5Sklo-
         {
-            margin-top: calc((var(--adw-library-details-header-height) + var(--adw-library-details-hero-image-height)) * -1) !important;
-            margin-bottom: var(--adw-library-details-hero-image-height) !important;
+            margin-top: calc(-1 * var(--adw-library-details-play-bar-rewind)) !important;
+            margin-bottom: var(--adw-library-details-play-bar-bottom-gap) !important;
             width: auto !important;
             height: var(--adw-library-details-header-height) !important;
             background: none !important;
             overflow: visible !important;
+            transition: none !important;
+
+            /* Sticky backdrop on the inline play bar */
+            div.nXL8r1X8zLo-,
+            div._1SWAgrbh1FA-
+            {
+                backdrop-filter: none !important;
+                transition: none !important;
+            }
+
+            /* Keep space for the sticky play bar */
+            &.Lh7dHPO6x9M-
+            {
+                display: block !important;
+                opacity: 1 !important;
+            }
 
             div.nXL8r1X8zLo-
             {
                 max-width: var(--adw-library-details-max-width) !important;
                 margin: auto !important;
-                padding: 16px !important;
+                padding: var(--adw-library-details-header-padding-block) var(--adw-library-details-header-padding) !important;
                 background: none !important;
 
                 div.gQL2XzFZqMo-
                 {
-                    anchor-name: --adw-library-details-header !important;
                     position: relative !important;
                     margin: 0 !important;
                     padding: 0 !important;
@@ -41,24 +79,19 @@ body.DesktopUI div.Rt1W3uXgXFk-
                     /* Play/Install button */
                     div.-hiWGIFEsJs-
                     {
-                        anchor-name: --adw-library-details-header-play-button !important;
                         position: absolute !important;
-                        top: 58px !important;
-                        right: 52px !important;
+                        top: var(--adw-library-details-play-button-top) !important;
+                        right: var(--adw-library-details-play-button-right) !important;
+                        left: var(--adw-library-details-play-button-left) !important;
                         padding: 0 !important;
                         margin: 0 !important;
-                        min-width: var(--adw-library-details-header-play-button-width) !important;
-                        height: 44px !important;
+                        width: var(--adw-library-details-play-button-width) !important;
+                        min-width: 0 !important;
+                        height: var(--adw-library-details-play-button-height) !important;
                         border-radius: var(--adw-button-pill-radius) !important;
                         background: var(--adw-accent-bg) !important;
                         color: var(--adw-accent-fg) !important;
                         box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--adw-window-fg) var(--adw-border-opacity), transparent) !important;
-
-                        /* Space for links menu */
-                        div.tDK2Pg6-zpk-:has(div.bmNe8VVYDpk-) &
-                        {
-                            right: 104px !important;
-                        }
 
                         /* Play */
                         &.ylRSLFomuFU-
@@ -87,6 +120,9 @@ body.DesktopUI div.Rt1W3uXgXFk-
                             line-height: 34px !important;
                             text-transform: none !important;
                             letter-spacing: normal !important;
+                            white-space: nowrap !important;
+                            overflow: hidden !important;
+                            text-overflow: ellipsis !important;
                             padding: 0 16px !important;
 
                             div.gQL2XzFZqMo-:has(div.BkCP3Dor30Q-) &
@@ -107,6 +143,7 @@ body.DesktopUI div.Rt1W3uXgXFk-
                             display: flex !important;
                             align-items: center !important;
                             justify-content: center !important;
+                            min-width: 0 !important;
                             z-index: 2 !important;
 
                             &:hover
@@ -163,7 +200,7 @@ body.DesktopUI div.Rt1W3uXgXFk-
                     div._97yCnK7DYb8-
                     {
                         position: absolute !important;
-                        top: 58px !important;
+                        top: var(--adw-library-details-play-button-top) !important;
                         right: 0 !important;
                         padding: 0 !important;
                         margin: 0 !important;
@@ -177,8 +214,8 @@ body.DesktopUI div.Rt1W3uXgXFk-
 
                         div._9bDYflwE-1c-
                         {
-                            width: 44px !important;
-                            height: 44px !important;
+                            width: var(--adw-library-details-play-button-height) !important;
+                            height: var(--adw-library-details-play-button-height) !important;
                             padding: 0 !important;
                             margin: 0 !important;
                             box-sizing: border-box !important;
@@ -237,12 +274,7 @@ body.DesktopUI div.Rt1W3uXgXFk-
                             div.BkCP3Dor30Q-
                             {
                                 position: absolute !important;
-                                position-anchor: --adw-library-details-header !important;
-                                position-visibility: anchors-visible !important;
-                                left: anchor(left) !important;
-                                right: anchor(right) !important;
-                                top: anchor(top) !important;
-                                bottom: anchor(bottom) !important;
+                                inset: 0 !important;
                                 width: auto !important;
                                 height: auto !important;
                                 box-sizing: border-box !important;
@@ -261,12 +293,9 @@ body.DesktopUI div.Rt1W3uXgXFk-
                                 div.gQL2XzFZqMo-:has(div.-hiWGIFEsJs-) &
                                 {
                                     padding: 22px 8px 4px 8px !important;
-                                    position-anchor: --adw-library-details-header-play-button !important;
-                                    position-visibility: anchors-visible !important;
-                                    left: anchor(left) !important;
-                                    right: anchor(right) !important;
-                                    top: anchor(top) !important;
-                                    bottom: anchor(bottom) !important;
+                                    inset: var(--adw-library-details-play-button-top) var(--adw-library-details-play-button-right) auto var(--adw-library-details-play-button-left) !important;
+                                    width: var(--adw-library-details-play-button-width) !important;
+                                    height: var(--adw-library-details-play-button-height) !important;
 
                                     div.gQL2XzFZqMo-:has(div.-hiWGIFEsJs- > div.HAmKIz4fv-I-) &
                                     {
@@ -331,13 +360,13 @@ body.DesktopUI div.Rt1W3uXgXFk-
                                     div.K0Dx861ojiY-
                                     {
                                         position: absolute !important;
-                                        position-anchor: --adw-library-details-header !important;
-                                        top: 58px !important;
-                                        right: 52px !important;
+                                        top: var(--adw-library-details-play-button-top) !important;
+                                        right: var(--adw-library-details-play-button-right) !important;
+                                        left: var(--adw-library-details-play-button-left) !important;
                                         padding: 0 !important;
                                         margin: 0 !important;
-                                        min-width: var(--adw-library-details-header-play-button-width) !important;
-                                        height: 44px !important;
+                                        width: var(--adw-library-details-play-button-width) !important;
+                                        height: var(--adw-library-details-play-button-height) !important;
                                         color: color-mix(in srgb, var(--adw-window-fg) var(--adw-dim-label-opacity), transparent) !important;
                                         font-family: var(--adw-text-font) !important;
                                         font-size: var(--adw-text-header-size) !important;
@@ -345,6 +374,7 @@ body.DesktopUI div.Rt1W3uXgXFk-
                                         text-transform: none !important;
                                         line-height: normal !important;
                                         letter-spacing: normal !important;
+                                        white-space: nowrap !important;
                                         align-content: center !important;
                                     }
                                 }
@@ -356,19 +386,23 @@ body.DesktopUI div.Rt1W3uXgXFk-
                     div.NVloNz72g-c-
                     {
                         position: absolute !important;
-                        top: 48px !important;
+                        top: var(--adw-library-details-header-title-offset, 0px) !important;
                         left: 0 !important;
-                        right: anchor(--adw-library-details-header-play-button left) !important;
+                        right: 0 !important;
                         margin-right: 16px !important;
                         width: auto !important;
                         opacity: 1 !important;
                         padding: 0 !important;
                         height: 64px !important;
 
+                        div.gQL2XzFZqMo-:has(div.-hiWGIFEsJs-, div.K0Dx861ojiY-) &
+                        {
+                            right: var(--adw-library-details-title-action-space) !important;
+                        }
+
                         /* Icon */
                         div.pkvzFzigwfA-
                         {
-                            anchor-name: --adw-library-details-game-icon !important;
                             margin-right: 16px !important;
                             width: 64px !important;
                             height: 64px !important;
@@ -429,20 +463,25 @@ body.DesktopUI div.Rt1W3uXgXFk-
                     div.DX26wbzR1iU-
                     {
                         position: absolute !important;
-                        left: -16px !important;
-                        right: -16px !important;
-                        bottom: -16px !important;
-                        padding: 0 16px 24px 16px !important;
+                        left: var(--adw-library-details-stats-left, -16px) !important;
+                        right: var(--adw-library-details-stats-right, -16px) !important;
+                        top: var(--adw-library-details-stats-top, auto) !important;
+                        bottom: var(--adw-library-details-stats-bottom, calc(-1 * var(--adw-library-details-header-padding-block))) !important;
+                        height: var(--adw-library-details-stats-height, auto) !important;
+                        align-items: var(--adw-library-details-stats-alignment, stretch) !important;
+                        padding: var(--adw-library-details-stats-padding, 0 16px var(--adw-library-details-header-padding-block)) !important;
                         margin: 0 !important;
                         width: auto !important;
                         mask-image: linear-gradient(to left, transparent, black 8px),
                         linear-gradient(to right, transparent, black 8px) !important;
                         mask-composite: intersect !important;
                         flex-wrap: nowrap !important;
-                        justify-content: space-between !important;
-                        gap: 16px !important;
+                        justify-content: var(--adw-library-details-stats-justify, space-between) !important;
+                        gap: var(--adw-library-details-stats-gap, 16px) !important;
                         transform: none !important;
                         transition: none !important;
+                        opacity: 1 !important;
+                        white-space: nowrap !important;
                         overflow-x: auto !important;
                         overflow-y: hidden !important;
                         scrollbar-width: none !important;
@@ -455,13 +494,13 @@ body.DesktopUI div.Rt1W3uXgXFk-
                         /* Info button spacer for SteamOS/Deck compatibility */
                         div.tDK2Pg6-zpk-:has(div.-gmqfyWnoYk-) &
                         {
-                            mask-image: linear-gradient(to left, transparent, transparent calc(16px + var(--adw-library-details-deck-compat-width)), black calc(24px + var(--adw-library-details-deck-compat-width))),
-                            linear-gradient(to right, transparent, black 8px) !important;
+                            mask-image: linear-gradient(to left, transparent, transparent var(--adw-library-details-stats-compat-mask-start, calc(16px + var(--adw-library-details-deck-compat-width))), black var(--adw-library-details-stats-compat-mask-end, calc(24px + var(--adw-library-details-deck-compat-width)))),
+                                        linear-gradient(to right, transparent, black 8px) !important;
 
                             &::after
                             {
                                 content: "" !important;
-                                display: block !important;
+                                display: var(--adw-library-details-stats-compat-spacer-display, block) !important;
                                 min-width: var(--adw-library-details-deck-compat-width) !important;
                                 flex-shrink: 0 !important;
                             }
@@ -474,7 +513,8 @@ body.DesktopUI div.Rt1W3uXgXFk-
                         position: absolute !important;
                         left: 0 !important;
                         right: 0 !important;
-                        top: -16px !important;
+                        top: calc(var(--adw-library-details-banner-offset) - var(--adw-library-details-header-padding-block)) !important;
+                        z-index: 3 !important;
                         width: auto !important;
                         height: auto !important;
                         margin: 0 !important;
@@ -483,7 +523,7 @@ body.DesktopUI div.Rt1W3uXgXFk-
                         color: var(--adw-window-fg) !important;
                         box-shadow: none !important;
                         border-radius: 0 !important;
-                        height: 46px !important;
+                        height: var(--adw-library-details-banner-height) !important;
                         font-family: var(--adw-text-font) !important;
                         font-size: var(--adw-text-title3-size) !important;
                         font-weight: var(--adw-text-title3-weight) !important;
@@ -608,15 +648,21 @@ body.DesktopUI div.Rt1W3uXgXFk-
                 }
             }
 
-            /* Family share banner - extend background */
+            /* Family share banner shadow */
             &:has(div._9qK8flCJvd4-)::before
             {
                 content: "" !important;
+                position: relative;
+                top: var(--adw-library-details-banner-offset);
+                z-index: 2;
                 display: block;
-                height: 46px;
-                margin-bottom: -46px;
-                background: color-mix(in srgb, var(--adw-banner) 30%, var(--adw-window-bg));
+                height: calc(var(--adw-library-details-banner-height) + 4px);
+                margin-bottom: calc(-1 * (var(--adw-library-details-banner-height) + 4px));
+                background: linear-gradient(to bottom, var(--adw-undershoot)) bottom / 100% 4px no-repeat,
+                            linear-gradient(to bottom, color-mix(in srgb, var(--adw-banner) 30%, var(--adw-window-bg)) var(--adw-library-details-banner-height),
+                            transparent var(--adw-library-details-banner-height));
                 box-shadow: inset 0 1px var(--adw-headerbar-shade) !important;
+                pointer-events: none;
             }
         }
 
@@ -624,19 +670,21 @@ body.DesktopUI div.Rt1W3uXgXFk-
         div._4kRDxEI2EMY-
         {
             position: unset !important;
+            z-index: 2 !important;
             width: 100% !important;
             height: 0 !important;
             box-sizing: border-box !important;
             max-width: var(--adw-library-details-max-width) !important;
             margin: auto !important;
-            margin-top: calc((var(--adw-library-details-header-height) + var(--adw-library-details-hero-image-height)) * -1) !important;
-            margin-bottom: calc(var(--adw-library-details-header-height) + var(--adw-library-details-hero-image-height)) !important;
+            margin-top: calc(-1 * var(--adw-library-details-header-overlay-rewind)) !important;
+            margin-bottom: var(--adw-library-details-header-overlay-rewind) !important;
             padding: 0 !important;
             background: none !important;
             overflow: visible !important;
 
             div._1Xf7shL-iHY-
             {
+                position: relative !important;
                 background: none !important;
                 transform: none !important;
                 opacity: 1 !important;
@@ -652,7 +700,7 @@ body.DesktopUI div.Rt1W3uXgXFk-
                     {
                         position: absolute !important;
                         left: 16px !important;
-                        top: 64px !important;
+                        top: calc(var(--adw-library-details-header-padding-block) + var(--adw-library-details-header-title-offset, 0px)) !important;
                         width: 64px !important;
                         height: 64px !important;
                         translate: 0 0 !important;
@@ -695,9 +743,10 @@ body.DesktopUI div.Rt1W3uXgXFk-
                         /* Zoomed in */
                         &.TX0dY-H0aAY-
                         {
+                            z-index: 4 !important;
                             width: 200px !important;
                             height: 300px !important;
-                            translate: -8px -32px !important;
+                            translate: -8px -24px !important;
                             border-radius: var(--adw-card-radius) !important;
                             box-shadow: var(--adw-card-raised-shadow), var(--adw-card-outline-last) !important;
 
@@ -757,17 +806,23 @@ body.DesktopUI div.Rt1W3uXgXFk-
                     }
 
                     /* Title */
-                    div.xftA50eui60- > div.Panel
+                    div.xftA50eui60- > div.Panel,
+                    div.adw-details-fallback-title
                     {
                         position: absolute !important;
                         display: flex !important;
                         align-items: center !important;
-                        top: 64px !important;
+                        top: calc(var(--adw-library-details-header-padding-block) + var(--adw-library-details-header-title-offset, 0px)) !important;
                         left: 96px !important;
-                        right: calc(var(--adw-library-details-header-play-button-width) + 120px) !important;
+                        right: calc(var(--adw-library-details-title-action-space) + var(--adw-library-details-header-padding)) !important;
                         padding: 0 !important;
                         margin: 0 16px 0 0 !important;
                         height: 64px !important;
+
+                        &.adw-details-fallback-title
+                        {
+                            display: var(--adw-library-details-fallback-title-display, flex) !important;
+                        }
 
                         h1
                         {
@@ -798,13 +853,13 @@ body.DesktopUI div.Rt1W3uXgXFk-
         }
 
         /* Info buttons */
-        div.pcJlQbCSw0s-,
-        div.-gmqfyWnoYk-
+        :where(div.pcJlQbCSw0s-, div.-gmqfyWnoYk-)
         {
             background: none !important;
             border-radius: 0 !important;
             z-index: 1 !important;
             position: relative !important;
+            white-space: nowrap !important;
 
             &,
             & > div.tool-tip-source
@@ -846,7 +901,7 @@ body.DesktopUI div.Rt1W3uXgXFk-
                 padding: 4px 12px !important;
                 box-sizing: border-box !important;
                 border-radius: var(--adw-button-pill-radius) !important;
-                background: color-mix(in srgb, var(--adw-window-fg) var(--adw-button-bg-opacity), transparent) !important;
+                background: color-mix(in srgb, var(--adw-window-fg) var(--adw-library-details-stat-value-opacity, var(--adw-button-bg-opacity)), transparent) !important;
                 box-shadow: var(--adw-button-hc-outline) !important;
                 font-family: var(--adw-text-font) !important;
                 font-size: var(--adw-text-title3-size) !important;
@@ -974,7 +1029,7 @@ body.DesktopUI div.Rt1W3uXgXFk-
                     div._2a1N51LfkC0-,
                     div.c-HAZl3IXqs-
                     {
-                        background: color-mix(in srgb, var(--adw-window-fg) var(--adw-button-bg-opacity-hover), transparent) !important;
+                        background: color-mix(in srgb, var(--adw-window-fg) var(--adw-library-details-stat-value-opacity, var(--adw-button-bg-opacity-hover)), transparent) !important;
                     }
                 }
 
@@ -983,40 +1038,41 @@ body.DesktopUI div.Rt1W3uXgXFk-
                     div._2a1N51LfkC0-,
                     div.c-HAZl3IXqs-
                     {
-                        background: color-mix(in srgb, var(--adw-window-fg) var(--adw-button-bg-opacity-active), transparent) !important;
+                        background: color-mix(in srgb, var(--adw-window-fg) var(--adw-library-details-stat-value-opacity, var(--adw-button-bg-opacity-active)), transparent) !important;
                     }
                 }
             }
         }
 
         /* SteamOS/Deck compatibility */
-        div.-gmqfyWnoYk-
+        :where(div.-gmqfyWnoYk-)
         {
-            anchor-name: --adw-library-details-deck-compat !important;
             position: absolute !important;
-            position-anchor: --adw-library-details-header !important;
-            position-visibility: anchors-visible !important;
-            right: anchor(right) !important;
-            bottom: anchor(bottom) !important;
+            right: var(--adw-library-details-compat-right, var(--adw-library-details-header-padding)) !important;
+            top: var(--adw-library-details-compat-top, calc(var(--adw-library-details-header-height) - var(--adw-library-details-header-padding-block))) !important;
+            translate: var(--adw-library-details-compat-translate, 0 -100%) !important;
             width: var(--adw-library-details-deck-compat-width) !important;
-            margin-bottom: 8px !important;
+
+            div.zlfXWvTScyE-
+            {
+                max-width: 100%;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
 
             /* Developer comments */
             &:has(a.fhlkN4HzGQc-)
             {
                 div.c-HAZl3IXqs-
                 {
-                    anchor-name: --adw-library-details-deck-compat-value !important;
                     margin-right: 38px !important;
                 }
 
                 a.fhlkN4HzGQc-
                 {
                     position: absolute !important;
-                    position-anchor: --adw-library-details-deck-compat-value !important;
-                    position-visibility: anchors-visible !important;
-                    left: calc(anchor(right) + 4px) !important;
-                    top: anchor(top) !important;
+                    top: 0 !important;
+                    right: 0 !important;
                     width: 34px !important;
                     height: 34px !important;
                     padding: 0 !important;
@@ -1063,6 +1119,7 @@ body.DesktopUI div.Rt1W3uXgXFk-
         /* Steam Play "tooltip" */
         div.ax4gC1w8300-
         {
+            z-index: 5 !important;
             max-width: 300px !important;
             background: var(--adw-tooltip-bg) !important;
             color: var(--adw-tooltip-fg) !important;
@@ -1077,11 +1134,8 @@ body.DesktopUI div.Rt1W3uXgXFk-
             box-shadow: none !important;
 
             position: absolute !important;
-            position-anchor: --adw-library-details-deck-compat !important;
-            position-visibility: anchors-visible !important;
-            right: anchor(right) !important;
-            top: anchor(bottom) !important;
-            margin-top: 8px !important;
+            right: var(--adw-library-details-compat-right, var(--adw-library-details-header-padding)) !important;
+            top: var(--adw-library-details-compat-tooltip-top, calc(var(--adw-library-details-header-height) - var(--adw-library-details-header-padding-block) + var(--adw-library-details-deck-compat-gap))) !important;
 
             opacity: 0 !important;
             pointer-events: none !important;
@@ -1106,8 +1160,8 @@ body.DesktopUI div.Rt1W3uXgXFk-
         box-sizing: border-box !important;
         max-width: var(--adw-library-details-max-width) !important;
         margin: auto !important;
-        margin-top: calc((var(--adw-library-details-header-height) + var(--adw-library-details-hero-image-height)) * -1) !important;
-        margin-bottom: calc(var(--adw-library-details-header-height) + var(--adw-library-details-hero-image-height)) !important;
+        margin-top: calc(-1 * var(--adw-library-details-header-overlay-rewind)) !important;
+        margin-bottom: var(--adw-library-details-header-overlay-rewind) !important;
         padding: 0 !important;
         background: none !important;
         overflow: visible !important;
@@ -1116,7 +1170,7 @@ body.DesktopUI div.Rt1W3uXgXFk-
         {
             position: relative !important;
             padding: 0 !important;
-            margin: 16px !important;
+            margin: var(--adw-library-details-header-padding-block) var(--adw-library-details-header-padding) !important;
             background: none !important;
             border: none !important;
             height: 0 !important;
@@ -1148,10 +1202,10 @@ body.DesktopUI div.Rt1W3uXgXFk-
             div.bmNe8VVYDpk-
             {
                 position: absolute !important;
-                top: 58px !important;
+                top: var(--adw-library-details-play-button-top) !important;
                 right: 0 !important;
-                width: 44px !important;
-                height: 44px !important;
+                width: var(--adw-library-details-play-button-height) !important;
+                height: var(--adw-library-details-play-button-height) !important;
                 padding: 0 !important;
                 margin: 0 !important;
                 z-index: 1 !important;
@@ -1193,26 +1247,12 @@ body.DesktopUI div.Rt1W3uXgXFk-
         }
     }
 
-    /* Offline mode, non-Steam games, preorders - empty play bar */
-    &:not(:has(div.DX26wbzR1iU-)),
-    &:has(div.DX26wbzR1iU-:empty),
-    &:has(div._1U-YrJoaZK4-:empty)
-    {
-        --adw-library-details-header-height: 192px !important;
-
-        /* SteamOS/Deck compatibility */
-        div.-gmqfyWnoYk-
-        {
-            display: none !important;
-        }
-    }
 }
 
 body.DesktopUI div.Ts7QPz3pNsA-
 {
-    /* Sticky header */
     div._6Skb7ujdQCY-:not(.Jxod30MWUFY-),
-    div.Lh7dHPO6x9M-,
+    div.Lh7dHPO6x9M-:not(.xs-pwV5Sklo-),
     div.D9tzc6towgs-
     {
         display: none !important;
