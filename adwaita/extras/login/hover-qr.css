@@ -1,32 +1,34 @@
 /* Show QR Login on Hover */
 body.DesktopUI .nDeyaiwwOlE-
 {
-    .S5cukRF3668-
+    div.Lw5H9Bgq0ww-
     {
-        box-shadow: 0 0 16px 8px black !important;
-        border-radius: var(--adw-card-radius) !important;
-        left: 50% !important;
-        opacity: 0 !important;
-        position: absolute !important;
-        top: 50% !important;
-        transform: translate(-50%, -50%) !important;
-        transition: visibility var(--adw-transition-duration) linear, opacity var(--adw-transition-duration) linear !important;
-        visibility: hidden !important;
+        margin: 0 !important;
+        background: none !important;
+        box-shadow: none !important;
+
+        div.hYiUBswjB8E-
+        {
+            box-shadow: var(--adw-card-raised-shadow) !important;
+            border-radius: var(--adw-card-radius) !important;
+            left: 50% !important;
+            opacity: 0 !important;
+            position: absolute !important;
+            top: 50% !important;
+            transform: translate(-50%, -60px) !important;
+            transition: visibility var(--adw-transition-duration) linear, opacity var(--adw-transition-duration) linear !important;
+            visibility: hidden !important;
+        }
     }
 
-    .WrkY9vjgO-o-
+    div.WrkY9vjgO-o-
     {
         border-radius: var(--adw-card-radius) !important;
         width: 250px !important;
         height: 250px !important;
     }
 
-    .Lw5H9Bgq0ww-
-    {
-        margin-left: 0 !important;
-    }
-
-    ._17vA1ePJ-dw-
+    div._17vA1ePJ-dw-
     {
         display: flex !important;
         justify-content: center !important;
@@ -54,7 +56,7 @@ body.DesktopUI .nDeyaiwwOlE-
 
         &:hover
         {
-            .hYiUBswjB8E- .S5cukRF3668-
+            div.hYiUBswjB8E-
             {
                 visibility: visible !important;
                 opacity: 1 !important;
