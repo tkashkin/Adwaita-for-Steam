@@ -11,6 +11,7 @@ A skin to make Steam look more like a native GNOME app
 ### Limitations
 
 * **Steam updates may reset theme**: The installer will patch Steam files in order to theme the interface, these files may be reset by Steam updates. When this happens, you will need to reinstall to repatch them.
+* **New Steam UI builds (hashed CSS chunks)**: The installer discovers the shared stylesheet from `steamui/index.html` and supports installation and removal. A compatibility map translates legacy CSS module names in the installed theme for the December 2026 UI. Some changed components may still need adaptation; unknown UI builds are rejected before copying the theme.
 * **Rounded corners**: Not all elements can be rounded, use [Rounded Window Corners Reborn extension](https://github.com/flexagoon/rounded-window-corners) on GNOME.
 * **Steam website pages (Store/Community/Profiles/etc)**: No longer themable with the primary method.
 

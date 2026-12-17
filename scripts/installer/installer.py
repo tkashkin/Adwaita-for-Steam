@@ -6,6 +6,7 @@ from .consts import *
 
 from .utils.args import *
 from .utils.css import *
+from .utils.compat import class_mapping, adapt_skin
 from .utils.fs import *
 from .utils.js import *
 from .utils.log import *
@@ -92,14 +93,18 @@ class AdwInstaller:
             if not target.is_valid:
                 warning(f"Directory \"{target.root}\" does not exist or is not a valid Steam directory, skipping")
                 return False
-            if target.is_v3_installed:
+            if target.is_modern:
+                info("Applying CSS class compatibility for the new Steam UI")
+            if target.is_v3_installed and not target.is_modern:
                 warning("Previous version of the skin is installed, cleaning up")
                 target.skin_v3_libraryroot_css.unlink(missing_ok=True)
                 (target.css_dir / "library.original.css").replace(target.css_dir / "library.css")
+            mapping = class_mapping(target)
             info("Copying skin directory")
             copy_dir(ADW_ROOT, target.skin_dir)
             if style.custom_css and style.custom_css.is_file():
                 copy_file(style.custom_css, target.skin_custom_css)
+            adapt_skin(target, mapping)
             info("Patching and configuring skin")
             AdwCSSBuilder(self._css).patch(target, optimize)
             if patch_js:
@@ -123,7 +128,7 @@ class AdwInstaller:
                 warning("Previous version of the skin was installed, cleaning up")
                 target.skin_v3_libraryroot_css.unlink(missing_ok=True)
             info("Restoring original styles")
-            for file in ADW_PATCH_FILES.values():
+            for file in target.patch_files.values():
                 (target.css_dir / file.with_suffix(".original.css")).replace(target.css_dir / file)
             info("Removing JS patch")
             AdwJSPatcher().remove_patch(target)

@@ -8,6 +8,7 @@ import re
 
 from ..consts import *
 from .log import *
+from .compat import class_mapping, translate_classes
 
 if TYPE_CHECKING:
     from ..options.general import AdwInstallTarget
@@ -80,14 +81,15 @@ class AdwCSSBuilder:
         self._configs.append(config)
 
     def patch(self, target: AdwInstallTarget, optimize: bool):
-        config_bytes = self._build_config().encode(encoding="utf-8")
+        config_bytes = translate_classes(self._build_config(), class_mapping(target)).encode(encoding="utf-8")
         target.skin_config_css.write_bytes(config_bytes)
 
-        for patch, file in ADW_PATCH_FILES.items():
-            patch_bytes = self._build_patch(patch, optimize)
+        for patch, file in target.patch_files.items():
+            patch_bytes = self._build_patch(patch, optimize, file)
 
             if optimize:
-                self._bundle_css(target.skin_dir / f"{patch}.css")
+                for entry in (["base", "main", "notes"] if patch == "modern" else [patch]):
+                    self._bundle_css(target.skin_dir / f"{entry}.css")
 
             original = target.css_dir / file.with_suffix(".original.css")
             patched = target.css_dir / file
@@ -117,8 +119,8 @@ class AdwCSSBuilder:
 
         return imports + "\n" + blocks
 
-    def _build_patch(self, patch: str, optimize: bool) -> bytes:
-        original = ADW_PATCH_FILES[patch].with_suffix(".original.css").name
+    def _build_patch(self, patch: str, optimize: bool, file: Path | None = None) -> bytes:
+        original = (file if file is not None else ADW_PATCH_FILES[patch]).with_suffix(".original.css").name
         entrypoint = f"{patch}.min.css" if optimize else f"{patch}.css"
         content = [
             ADW_PATCH_HEADER,
@@ -127,7 +129,12 @@ class AdwCSSBuilder:
             f"@import url(\"{original}\");",
             f"@import url(\"../{ADW_ROOT}/{entrypoint}\");"
         ]
-        if patch == "base":
+        if patch == "modern":
+            content = content[:4]
+            for entry in ["base", "main", "notes"]:
+                name = f"{entry}.min.css" if optimize else f"{entry}.css"
+                content.append(f'@import url("../{ADW_ROOT}/{name}");')
+        if patch in ("base", "modern"):
             content.append(f"@import url(\"../{ADW_ROOT}/config.css\");")
         return ("\n".join(content) + "\n").encode(encoding="utf-8")
 

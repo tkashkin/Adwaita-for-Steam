@@ -4,6 +4,7 @@ from pprint import pp, pformat
 from argparse import _ArgumentGroup, Namespace
 from dataclasses import dataclass, field
 from enum import StrEnum
+import re
 
 from ..consts import *
 
@@ -42,6 +43,8 @@ class AdwInstallAction(StrEnum):
 class AdwInstallTarget:
     root: Path
     is_valid: bool
+    is_modern: bool
+    patch_files: dict[str, Path] = field(repr=False)
     is_installed: bool
     is_v3_installed: bool
 
@@ -65,7 +68,18 @@ class AdwInstallTarget:
         self.update()
 
     def update(self):
-        patch_files = [self.css_dir / f for f in ADW_PATCH_FILES.values()]
+        self.patch_files = dict(ADW_PATCH_FILES)
+        self.is_modern = False
+        index = self.steamui_dir / "index.html"
+        # Vite builds use a shared stylesheet referenced by index.html. Discover
+        # its name on every run: chunk hashes change with Steam updates.
+        if index.is_file():
+            html = index.read_text(encoding="utf-8")
+            match = re.search(r'<link\b[^>]*rel=["\']stylesheet["\'][^>]*href=["\']/css/(chunk~[\w-]+\.css)(?:\?[^"\']*)?["\']', html)
+            if match and (self.css_dir / match[1]).is_file():
+                self.patch_files = {"modern": Path(match[1])}
+                self.is_modern = True
+        patch_files = [self.css_dir / f for f in self.patch_files.values()]
         self.is_valid = self.css_dir.is_dir() and all(f.is_file() for f in patch_files)
         self.is_installed = False
         self.is_v3_installed = self.skin_v3_libraryroot_css.is_file()
