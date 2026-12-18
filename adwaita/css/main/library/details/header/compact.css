@@ -1,6 +1,6 @@
 body.DesktopUI div.Rt1W3uXgXFk-
 {
-    --adw-library-details-header-padding-block: 16px;
+    --adw-library-details-header-padding-block: 24px;
     --adw-library-details-header-height: var(--adw-library-details-empty-header-height);
     --adw-library-details-empty-header-height: calc(2 * var(--adw-library-details-header-padding-block) + var(--adw-library-details-play-button-height));
     --adw-library-details-play-button-width: 148px;

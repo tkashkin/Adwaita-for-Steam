@@ -3,17 +3,18 @@ body.DesktopUI div.Rt1W3uXgXFk-
     /* Details */
     div.HXrEg6CEJKI-
     {
+        padding-top: var(--adw-library-details-content-top-padding, 0) !important;
+
         /* Section */
         div.r-tPXWVPjIQ-,
         div._55I3oyLe33U-
         {
             /* Content wrapper */
-            div.zt9a8XZk-Pw-,
             div.pPDrGEY0Zu4-
             {
                 max-width: var(--adw-library-details-max-width) !important;
                 margin: 0 auto;
-                padding: 16px;
+                padding: 0 16px 16px 16px;
 
                 /* Header */
                 h2.dAbleiHmMlo-
@@ -39,6 +40,14 @@ body.DesktopUI div.Rt1W3uXgXFk-
                 {
                     padding: 0;
                     margin: 0;
+                }
+            }
+
+            div.zt9a8XZk-Pw-
+            {
+                h2.dAbleiHmMlo-
+                {
+                    margin-bottom: 6px !important;
                 }
             }
         }

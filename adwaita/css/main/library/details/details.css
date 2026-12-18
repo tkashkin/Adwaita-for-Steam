@@ -210,7 +210,7 @@ body.DesktopUI div.Rt1W3uXgXFk-
         {
             display: block !important;
             box-sizing: border-box !important;
-            padding: 16px !important;
+            padding: 0 16px 16px 16px !important;
             margin: 0 auto !important;
             width: 100% !important;
             max-width: var(--adw-library-details-max-width) !important;
@@ -545,6 +545,8 @@ body.DesktopUI div.Rt1W3uXgXFk-
         border-radius: var(--adw-card-radius) !important;
         box-shadow: var(--adw-card-shadow), var(--adw-card-outline-last) !important;
         border: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
         cursor: var(--adw-cursor-pointer) !important;
         display: flex !important;
         flex-direction: row !important;

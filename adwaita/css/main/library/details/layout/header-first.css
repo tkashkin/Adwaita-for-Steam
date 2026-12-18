@@ -6,4 +6,5 @@ body.DesktopUI div.Rt1W3uXgXFk-
     --adw-library-details-play-bar-rewind: calc(var(--adw-library-details-header-height) + var(--adw-library-details-hero-image-height));
     --adw-library-details-play-bar-bottom-gap: var(--adw-library-details-hero-image-height);
     --adw-library-details-header-overlay-rewind: var(--adw-library-details-play-bar-rewind);
+    --adw-library-details-content-top-padding: 24px;
 }
