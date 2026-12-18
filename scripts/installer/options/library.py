@@ -36,14 +36,14 @@ class AdwLibraryOptions(AdwOptionGroup):
     def add_options(self, args: _ArgumentGroup):
         args.add_argument(
             "--details-layout",
-            help="set the game details layout (default: %(default)s)",
+            help="set the game details layout",
             choices=AdwDetailsLayout,
             default=AdwDetailsLayout.HEADER_FIRST,
             type=AdwDetailsLayout
         )
         args.add_argument(
             "--details-style",
-            help="set the game details header style (default: %(default)s)",
+            help="set the game details header style",
             choices=AdwDetailsStyle,
             default=AdwDetailsStyle.EXTENDED,
             type=AdwDetailsStyle

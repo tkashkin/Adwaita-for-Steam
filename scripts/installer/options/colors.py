@@ -144,7 +144,7 @@ class AdwColorOptions(AdwOptionGroup):
         args.add_argument(
             "-c",
             "--color-theme",
-            help="use one of the available color themes",
+            help="set the color palette",
             metavar="THEME",
             default="adwaita",
             choices=self._color_themes,
@@ -153,7 +153,12 @@ class AdwColorOptions(AdwOptionGroup):
         args.add_argument(
             "-a",
             "--accent-color",
-            help="set accent color\n'auto' will use your system accent color if possible\n'theme' will use the default accent color from the color theme\ncustom colors must be formatted as '#RGB', '#RRGGBB', or 'rgb(r, g, b)'",
+            help=(
+                "set the accent color\n"
+                "  `auto` - use the system accent when supported\n"
+                "  `theme` - use the selected theme's default accent\n"
+                "  custom - use custom colors in `#RGB`, `#RRGGBB` or `rgb(r, g, b)` formats"
+            ),
             metavar="{auto,theme," + ",".join(ADW_NAMED_ACCENT_COLORS) + ",ACCENT_COLOR}",
             default="auto",
             type=AdwAccentColor
@@ -161,7 +166,10 @@ class AdwColorOptions(AdwOptionGroup):
         args.add_argument(
             "-s",
             "--color-scheme",
-            help="set color scheme\n'auto' will use your system settings for dark or light appearance if supported",
+            help=(
+                "set the color scheme\n"
+                "  `auto` - follow the system appearance when supported"
+            ),
             default="auto",
             choices=AdwColorScheme,
             type=AdwColorScheme

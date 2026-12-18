@@ -63,7 +63,7 @@ class AdwStyleOptions(AdwOptionGroup):
             "--extra",
             "--extras",
             dest="extras",
-            help="enable one or multiple theme extras",
+            help="enable one or more optional tweaks",
             metavar="EXTRA",
             nargs="+",
             action="extend",
@@ -73,13 +73,13 @@ class AdwStyleOptions(AdwOptionGroup):
         args.add_argument(
             "-f",
             "--font",
-            help="set font family",
+            help="set the UI font",
             default="adwaita",
             choices=self._fonts
         )
         args.add_argument(
             "--custom-css",
-            help="enable custom CSS",
+            help="load additional CSS after the theme",
             type=Path
         )
 

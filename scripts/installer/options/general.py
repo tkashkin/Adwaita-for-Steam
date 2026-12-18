@@ -76,44 +76,39 @@ class AdwGeneralOptions(AdwOptionGroup):
         args.add_argument(
             "-t",
             "--target",
-            help="install to one or more Steam installation paths",
+            help="specify one or more Steam installation directories",
             metavar="{" + ",".join(ADW_INSTALL_TARGETS.keys()) + ",PATH}",
             nargs="+",
             action="extend"
         )
         args.add_argument(
-            "--no-optimize",
-            dest="optimize",
-            help="accepted for compatibility (CSS is loaded directly)",
-            action="store_false"
-        )
-        args.add_argument(
             "-u",
             "--uninstall",
-            help="uninstall from one or more Steam installation paths",
+            help="remove the skin from the specified Steam installations",
             action="store_true"
         )
         args.add_argument(
             "-d",
             "--debug",
-            help="show more debug output",
+            help="show debug output",
             action="store_true"
         )
         args.add_argument(
             "-l",
             "--list-options",
-            help="list available color themes and extras and exit",
+            help="list available color themes and extras, then exit",
             action="store_true"
         )
         args.add_argument(
             "-h",
             "--help",
-            help="show this help message and exit",
+            help="show help and exit",
             action="help"
         )
         args.add_argument(
             "-v",
             "--version",
+            help="show the installer version and exit",
             action="version",
             version=f"Adwaita-for-Steam {ADW_VERSION}"
         )

@@ -2,7 +2,7 @@
     "name": "Adwaita",
     "author": "tkashkin",
     "description": "A skin to make Steam look more like a native GNOME app",
-    "version": "4.5",
+    "version": "5.0",
 
     "manifest_version": 9,
     "target": "Desktop",
@@ -103,6 +103,20 @@
                 "Pantheon": { "injectors/common/windowcontrols/pantheon.css": ["desktop"] },
                 "macOS": { "injectors/common/windowcontrols/macos.css": ["desktop"] },
                 "Windows": { "injectors/common/windowcontrols/windows.css": ["desktop"] }
+            }
+        },
+        "Game details header": {
+            "type": "dropdown",
+            "values": {
+                "Extended": { "adwaita/css/main/library/details/header/extended.css": ["desktop"] },
+                "Compact": { "adwaita/css/main/library/details/header/compact.css": ["desktop"] }
+            }
+        },
+        "Game details layout": {
+            "type": "dropdown",
+            "values": {
+                "Header first": { "adwaita/css/main/library/details/layout/header-first.css": ["desktop"] },
+                "Artwork first": { "adwaita/css/main/library/details/layout/artwork-first.css": ["desktop"] }
             }
         },
         "Rounded corners - Does not affect window corners": {

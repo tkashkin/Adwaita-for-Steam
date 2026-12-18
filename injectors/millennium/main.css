@@ -1,0 +1,4 @@
+@import "shared.css";
+@import "../../adwaita/css/main/main.css";
+@import "../../adwaita/css/main/library/details/header/extended.css" layer(defaults);
+@import "../../adwaita/css/main/library/details/layout/header-first.css" layer(defaults);

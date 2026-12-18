@@ -1,8 +1,7 @@
 const configModule = await import("../../config.js").catch(error => {
     console.warn("Adwaita-for-Steam JS config unavailable: ", error);
-    return null;
 });
-export const config = configModule?.default ?? null;
+export const config = configModule?.default;
 
 export function getSharedJSContext(start = globalThis) {
     const visited = new Set();
@@ -141,7 +140,7 @@ export function waitForKey(object, key, callback, interval = 100) {
 }
 
 export function waitForPopupManager(callback) {
-    waitForKey(globalThis, "g_PopupManager", callback);
+    waitForKey(getSharedJSContext() ?? globalThis, "g_PopupManager", callback);
 }
 
 export function injectStyle(doc, href) {
