@@ -1,13 +1,11 @@
-#!/usr/bin/env python3
-
-from abc import ABC, abstractmethod
 import argparse
-from argparse import ArgumentParser, _ArgumentGroup, Namespace, RawTextHelpFormatter
+from abc import ABC, abstractmethod
+from argparse import ArgumentParser, Namespace, RawTextHelpFormatter, _ArgumentGroup
 from dataclasses import dataclass
 
 from ..consts import ADW_VERSION
-
 from .css import AdwCSSConfig
+
 
 @dataclass
 class AdwParsedOptionGroup(ABC):
@@ -65,7 +63,7 @@ class AdwArgsParser:
             if cfg: css.append(cfg)
             options[key] = parsed
         return (css, options)
-    
+
     def list_options(self):
         for group in self._groups.values():
             group.list_options()

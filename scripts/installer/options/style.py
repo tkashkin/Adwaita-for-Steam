@@ -1,15 +1,13 @@
-#!/usr/bin/env python3
-
-from pathlib import Path
-from argparse import _ArgumentGroup, Namespace
+from argparse import Namespace, _ArgumentGroup
 from dataclasses import dataclass
+from pathlib import Path
 
 from ..consts import *
-
 from ..utils.args import *
 from ..utils.css import *
 from ..utils.log import *
 from ..utils.os_settings import *
+
 
 @dataclass
 class AdwStyle(AdwParsedOptionGroup):
@@ -21,12 +19,13 @@ class AdwStyle(AdwParsedOptionGroup):
         imports = []
 
         for extra in self.extras:
-            imports.append(
-                AdwCSSImport(
-                    file=ADW_EXTRAS / f"{extra}.css",
-                    comment=f"Extra: {extra}"
+            if extra not in ADW_JS_EXTRAS and (ADW_EXTRAS_DIR / f"{extra}.css").is_file():
+                imports.append(
+                    AdwCSSImport(
+                        file=ADW_EXTRAS / f"{extra}.css",
+                        comment=f"Extra: {extra}"
+                    )
                 )
-            )
 
         imports.append(
             AdwCSSImport(
@@ -64,7 +63,7 @@ class AdwStyleOptions(AdwOptionGroup):
             "--extra",
             "--extras",
             dest="extras",
-            help="enable one or multiple theme extras",
+            help="enable one or more optional tweaks",
             metavar="EXTRA",
             nargs="+",
             action="extend",
@@ -74,13 +73,13 @@ class AdwStyleOptions(AdwOptionGroup):
         args.add_argument(
             "-f",
             "--font",
-            help="set font family",
+            help="set the UI font",
             default="adwaita",
             choices=self._fonts
         )
         args.add_argument(
             "--custom-css",
-            help="enable custom CSS",
+            help="load additional CSS after the theme",
             type=Path
         )
 
@@ -97,7 +96,7 @@ class AdwStyleOptions(AdwOptionGroup):
 
     @staticmethod
     def _find_extras() -> list[str]:
-        return sorted(["/".join(e.parts[2:]).removesuffix(".css") for e in ADW_EXTRAS_DIR.glob("*/*.css")])
+        return sorted(ADW_JS_EXTRAS + ["/".join(e.parts[2:]).removesuffix(".css") for e in ADW_EXTRAS_DIR.glob("*/*.css")])
 
     @staticmethod
     def _find_fonts() -> list[str]:

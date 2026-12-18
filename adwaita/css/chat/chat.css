@@ -1,3 +1,6 @@
+@import "messages.css";
+@import "sidebar.css";
+
 html.client_chat_frame
 {
     body
@@ -5,6 +8,40 @@ html.client_chat_frame
         background: var(--adw-window-bg) !important;
         color: var(--adw-window-fg) !important;
         --adw-local-sidebar-bg: var(--adw-window-bg);
+    }
+
+    .FriendsListContent > .friendlistListContainer,
+    .ChatRoomListContainerParent > .chatRoomListContainer,
+    .ChatHistoryContainer > .chatHistoryScroll
+    {
+        &[data-overlayscrollbars]
+        {
+            anchor-name: var(--adw-scrollbar-anchor);
+        }
+
+        & + .adw-scrollbar-slot
+        {
+            --adw-scrollbar-slot-inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+            z-index: 3;
+        }
+    }
+
+    .FriendsListContent > .friendlistListContainer,
+    .FriendsListContent > .friendlistListContainer + .adw-scrollbar-slot
+    {
+        --adw-scrollbar-anchor: --adw-friends-scrollbar-viewport;
+    }
+
+    .ChatRoomListContainerParent > .chatRoomListContainer,
+    .ChatRoomListContainerParent > .chatRoomListContainer + .adw-scrollbar-slot
+    {
+        --adw-scrollbar-anchor: --adw-group-chats-scrollbar-viewport;
+    }
+
+    .ChatHistoryContainer > .chatHistoryScroll,
+    .ChatHistoryContainer > .chatHistoryScroll + .adw-scrollbar-slot
+    {
+        --adw-scrollbar-anchor: --adw-chat-history-scrollbar-viewport;
     }
 
     .title-area
@@ -147,12 +184,8 @@ html.client_chat_frame
         display: none !important;
     }
 
-    div[class*="contextmenu_contextMenuItem_"] div.persona_menu_descriptor,
-    div.pFo3kQOzrl9qVLPXXGIMp div.persona_menu_descriptor,
-    div._1n7Wloe5jZ6fSuvV18NNWI div.persona_menu_descriptor,
-    div[class*="contextmenu_contextMenuItem_"] div.persona_menu_dnd_descriptor,
-    div.pFo3kQOzrl9qVLPXXGIMp div.persona_menu_dnd_descriptor,
-    div._1n7Wloe5jZ6fSuvV18NNWI div.persona_menu_dnd_descriptor
+    div._76JQCA2LSJ0- div.persona_menu_descriptor,
+    div._76JQCA2LSJ0- div.persona_menu_dnd_descriptor
     {
         display: none !important;
     }

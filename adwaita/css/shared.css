@@ -1,0 +1,26 @@
+@import "_colors/default.css";
+@import "_colors/derived.css";
+@import "_colors/palette.css";
+
+@import "_root/icons.css";
+@import "_root/localization.css";
+@import "_root/opacity.css";
+@import "_root/text.css";
+@import "_root/transitions.css";
+@import "_root/variables.css";
+
+@import "widgets/avatars.css";
+@import "widgets/buttons.css";
+@import "widgets/cards.css";
+@import "widgets/checkboxes.css";
+@import "widgets/dialogs.css";
+@import "widgets/entries.css";
+@import "widgets/lists.css";
+@import "widgets/popups.css";
+@import "widgets/scrollbars.css";
+@import "widgets/windowcontrols.css";
+
+:root
+{
+    --adw-version: "5.0";
+}

@@ -4,11 +4,15 @@
     --adw-transition-duration: 200ms;
     --adw-transition: var(--adw-transition-duration) var(--adw-transition-curve);
 
+    /* libadwaita navigation spring approximation */
+    --adw-page-transition: 300ms linear(0, .245, .565, .776, .892, .95, .977, .99, .996, .998, 1);
+
     --adw-focus-transition: outline-color var(--adw-transition), outline-width var(--adw-transition), outline-offset var(--adw-transition);
     --adw-button-transition: background-color var(--adw-transition), color var(--adw-transition), --adw-hover-overlay var(--adw-transition);
 
     @media (prefers-reduced-motion: reduce)
     {
         --adw-transition: none;
+        --adw-page-transition: 0s;
     }
 }

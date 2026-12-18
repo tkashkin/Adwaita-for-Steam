@@ -1,5 +1,5 @@
 /* Menu Bar */
-div._3Z7VQ1IMk4E3HsHvrkLNgo div._3s0lkohH8wU2do0K1il28Y
+div.d6lC1DgobB8- div.wea-05Lcymo-
 {
     -webkit-app-region: no-drag !important;
     padding: 2px !important;
@@ -19,7 +19,7 @@ div._3Z7VQ1IMk4E3HsHvrkLNgo div._3s0lkohH8wU2do0K1il28Y
     transition: none !important;
 
     /* Menu button */
-    div._2UyOBeiSdBayaFdRa39N2O
+    div.ytSNyYnMij4-
     {
         -webkit-app-region: unset !important;
         cursor: var(--adw-cursor-pointer) !important;
@@ -49,7 +49,7 @@ div._3Z7VQ1IMk4E3HsHvrkLNgo div._3s0lkohH8wU2do0K1il28Y
         }
 
         /* Menu open */
-        &._3rgV8pPmQvZC-01x9l-q-N
+        &._--XFGHAJq5c-
         {
             background: color-mix(in srgb, currentColor var(--adw-selected-opacity), transparent) !important;
             box-shadow: var(--adw-button-hc-outline) !important;
@@ -120,7 +120,7 @@ div._3Z7VQ1IMk4E3HsHvrkLNgo div._3s0lkohH8wU2do0K1il28Y
         }
     }
 
-    &:has(div._3rgV8pPmQvZC-01x9l-q-N)
+    &:has(div._--XFGHAJq5c-)
     {
         width: 198px !important;
         background: var(--adw-secondary-sidebar-bg) !important;

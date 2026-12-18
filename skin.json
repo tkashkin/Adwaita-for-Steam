@@ -2,7 +2,7 @@
     "name": "Adwaita",
     "author": "tkashkin",
     "description": "A skin to make Steam look more like a native GNOME app",
-    "version": "4.5",
+    "version": "5.0",
 
     "github": {
         "owner": "tkashkin",
@@ -17,30 +17,40 @@
     "UseDefaultPatches": false,
     "Patches": [
         {
-            "MatchRegexString": ".DesktopUI",
-            "TargetCss": "injectors/millennium/full.css",
-            "TargetJs": "adwaita/js/main/main.js"
+            "MatchRegexString": "^(?:Steam|SteamLibraryWindow)$",
+            "TargetCss": "injectors/millennium/main.css",
+            "TargetJs": "injectors/millennium/main.js"
         },
         {
             "MatchRegexString": ".friendsui-container",
-            "TargetCss": "injectors/millennium/full.css",
+            "TargetCss": "injectors/millennium/chat.css",
             "TargetJs": "adwaita/js/chat/chat.js"
         },
         {
-            "MatchRegexString": "Supernav$",
-            "TargetCss": "adwaita/base.css"
+            "MatchRegexString": ".ContextMenuPopupBody",
+            "TargetCss": "injectors/millennium/shared.css"
         },
         {
-            "MatchRegexString": "Menu$",
-            "TargetCss": "adwaita/base.css"
+            "MatchRegexString": ".nDeyaiwwOlE-",
+            "TargetCss": "injectors/millennium/login.css"
         },
         {
             "MatchRegexString": ".ModalDialogPopup",
-            "TargetCss": "injectors/millennium/full.css"
+            "TargetCss": "injectors/millennium/dialogs.css",
+            "TargetJs": "adwaita/js/dialogs/dialogs.js"
         },
         {
             "MatchRegexString": ".FullModalOverlay",
-            "TargetCss": "injectors/millennium/full.css"
+            "TargetCss": "injectors/millennium/dialogs.css",
+            "TargetJs": "adwaita/js/dialogs/dialogs.js"
+        },
+        {
+            "MatchRegexString": ".DesktopUI",
+            "TargetCss": "injectors/millennium/login.css"
+        },
+        {
+            "MatchRegexString": "^SharedJSContext$",
+            "TargetJs": "adwaita/js/shared/rounded-menus.js"
         }
     ],
 
@@ -142,6 +152,24 @@
             }
         },
 
+        "Game details header": {
+            "tab": "Library",
+            "section": "Game details",
+            "default": "Extended",
+            "values": {
+                "Extended": { "TargetCss": { "affects": [".*"], "src": "adwaita/css/main/library/details/header/extended.css" } },
+                "Compact": { "TargetCss": { "affects": [".*"], "src": "adwaita/css/main/library/details/header/compact.css" } }
+            }
+        },
+        "Game details layout": {
+            "tab": "Library",
+            "section": "Game details",
+            "default": "Header first",
+            "values": {
+                "Header first": { "TargetCss": { "affects": [".*"], "src": "adwaita/css/main/library/details/layout/header-first.css" } },
+                "Artwork first": { "TargetCss": { "affects": [".*"], "src": "adwaita/css/main/library/details/layout/artwork-first.css" } }
+            }
+        },
         "Rounded corners": {
             "description": "Affects most styled elements. Does not affect window corners",
             "tab": "Extras",

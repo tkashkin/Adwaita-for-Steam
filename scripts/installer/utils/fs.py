@@ -1,9 +1,8 @@
-#!/usr/bin/env python3
-
-from pathlib import Path
 import shutil
+from pathlib import Path
 
 from .log import *
+
 
 def copy_dir(source: Path, target: Path):
     if not source.is_dir():

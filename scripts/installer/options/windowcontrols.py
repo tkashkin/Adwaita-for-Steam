@@ -1,12 +1,9 @@
-#!/usr/bin/env python3
-
 import sys
-from argparse import _ArgumentGroup, Namespace
-from enum import StrEnum
+from argparse import Namespace, _ArgumentGroup
 from collections.abc import Callable
+from enum import StrEnum
 
 from ..consts import *
-
 from ..utils.args import *
 from ..utils.css import *
 from ..utils.log import *
@@ -174,14 +171,17 @@ class AdwWindowControlsOptions(AdwOptionGroup):
     def add_options(self, args: _ArgumentGroup):
         args.add_argument(
             "--windowcontrols-theme",
-            help="set window controls theme",
+            help="set the appearance of window control buttons",
             default="auto",
             choices=AdwWindowControlsTheme,
             type=AdwWindowControlsTheme.resolve
         )
         args.add_argument(
             "--windowcontrols-layout",
-            help="set window controls layout\ncustom layout must be a GNOME-compatible button layout string like 'close,minimize:maximize'",
+            help=(
+                "set the placement of window control buttons\n"
+                "  use GNOME syntax for custom layouts, e.g. `close,minimize:maximize`"
+            ),
             metavar="{auto," + ",".join(ADW_WINDOWCONTROLS_PRESETS.keys()) + ",LAYOUT}",
             default="auto",
             type=AdwWindowControlsLayout

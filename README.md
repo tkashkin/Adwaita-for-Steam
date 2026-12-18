@@ -11,7 +11,7 @@ A skin to make Steam look more like a native GNOME app
 ### Limitations
 
 * **Steam updates may reset theme**: The installer will patch Steam files in order to theme the interface, these files may be reset by Steam updates. When this happens, you will need to reinstall to repatch them.
-* **Rounded corners**: Not all elements can be rounded, use [Rounded Window Corners Reborn extension](https://github.com/flexagoon/rounded-window-corners) on GNOME.
+* **Rounded corners**: Windows and some other UI elements cannot be rounded reliably. Use [Rounded Window Corners Native](https://github.com/ztrahmet/rounded-window-corners) or [Rounded Window Corners Reborn](https://github.com/flexagoon/rounded-window-corners) extensions on GNOME.
 * **Steam website pages (Store/Community/Profiles/etc)**: No longer themable with the primary method.
 
 ## Color themes
@@ -65,7 +65,7 @@ Adwaita-for-Steam supports multiple installation methods:
 * [Installer script](#installer-script) - primary installation method, does not require any third-party CSS injectors.
 * [AdwSteamGtk](#adwsteamgtk) (Linux, flatpak) - graphical application to configure installation options and automatically install skin updates.
 * [Millennium](#millennium) - open-source modding framework for creating and managing Steam Client themes and plugins.
-* [CSSLoader](#cssloader) - a native standalone styling engine for Steam on Windows and Linux.
+* [CSSLoader](#cssloader) - a native standalone styling engine for Steam on Windows and Linux. Does not support JavaScript injection.
 * [SFP](#sfp) - skin and script injector for Steam (formerly SteamFriendsPatcher).
 
 The installer script or `AdwSteamGtk` are the recommended installation methods.
@@ -88,7 +88,8 @@ All installation methods except SFP support most of the available customization 
 | Accent colors | ✅ | ✅ | ✅ | ✅ | Theme default |
 | Window controls | ✅ | ✅ | ✅ | ✅ | Theme default |
 | Extras | ✅ | ✅ | ✅ | ✅ | ❌ |
-| Automatic updates | ❌ | ✅ | ✅ |   | ❌ |
+| JavaScript features | ✅ | ✅ | ✅ | ❌ | ✅ |
+| Automatic updates | ❌ | ✅ | ✅ | ❌ | ❌ |
 
 ### Installer script
 
@@ -100,19 +101,24 @@ cd Adwaita-for-Steam
 
 #### Arguments
 
-| Option                    | Short | Values                                                                                                                                | Default   | Description                                                                                                              |
-| ------------------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `--target`                | `-t`  | `default`, `flatpak`, `snap`, or a Steam installation path                                                                            | `default` | Install the skin to the selected Steam directories.                                                                      |
-| `--color-theme`           | `-c`  | Available themes (see `--list-options`)                                                                                               | `adwaita` | Select the overall color palette.                                                                                        |
-| `--color-scheme`          | `-s`  | `auto`, `light`, `dark`                                                                                                               | `auto`    | Follow the system appearance or force a light or dark theme.                                                             |
-| `--accent-color`          | `-a`  | `auto`, `theme`<br/>Predefined color - `blue`, `teal`, `green`, `yellow`, `orange`, `red`, `pink`, `purple`, `slate`<br/>Custom color | `auto`    | Choose an accent color.<br/>`auto` uses the system accent when supported.<br/>`theme` uses the selected theme's default. |
-| `--font`                  | `-f`  | `adwaita`, `cantarell`, `system`                                                                                                      | `adwaita` | Select the UI font.                                                                                                      |
-| `--windowcontrols-theme`  |       | `auto`, `adwaita`, `breeze`, `windows`, `macos`                                                                                       | `auto`    | Choose the style of the window control buttons.                                                                          |
-| `--windowcontrols-layout` |       | `auto`, `gnome`, `pantheon`, `kde`, `windows`, `macos`, or a custom layout string                                                     | `auto`    | Choose the button placement.<br/>Custom layouts use the GNOME format, e.g. `close,minimize:maximize`.                    |
-| `--extra`                 | `-e`  | One or more extras (see `--list-options`)                                                                                             | None      | Enable optional tweaks such as UI customizations.                                                                        |
-| `--custom-css`            |       | Path to a CSS file                                                                                                                    | None      | Load additional user CSS after the theme.                                                                                |
-| `--no-optimize`           |       |                                                                                                                                       | Disabled  | Skip CSS bundling and minification (useful for development).                                                             |
-| `--uninstall`             |       |                                                                                                                                       | Disabled  | Remove the skin from the selected Steam directories.                                                                     |
+| Option                    | Short | Values                                                                                                                                | Default        | Description                                                                                                              |
+| ------------------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `--target`                | `-t`  | One or more Steam installation paths, `default`, `flatpak`, `snap`                                                                    | All found      | Specify one or more Steam installation directories.                                                                      |
+| `--details-layout`        |       | `header-first`, `artwork-first`                                                                                                       | `header-first` | Set the game details layout.                                                                                             |
+| `--details-style`         |       | `extended`, `compact`                                                                                                                 | `extended`     | Set the game details header style.                                                                                       |
+| `--color-theme`           | `-c`  | Available themes (see `--list-options`)                                                                                               | `adwaita`      | Set the color palette.                                                                                                   |
+| `--color-scheme`          | `-s`  | `auto`, `light`, `dark`                                                                                                               | `auto`         | Set the color scheme or follow the system appearance.                                                                    |
+| `--accent-color`          | `-a`  | `auto`, `theme`<br/>Predefined color - `blue`, `teal`, `green`, `yellow`, `orange`, `red`, `pink`, `purple`, `slate`<br/>Custom color | `auto`         | Set the accent color.<br/>`auto` uses the system accent when supported.<br/>`theme` uses the selected theme's default.   |
+| `--font`                  | `-f`  | `adwaita`, `cantarell`, `system`                                                                                                      | `adwaita`      | Set the UI font.                                                                                                         |
+| `--windowcontrols-theme`  |       | `auto`, `adwaita`, `breeze`, `windows`, `macos`                                                                                       | `auto`         | Set the appearance of window control buttons.                                                                            |
+| `--windowcontrols-layout` |       | `auto`, `gnome`, `pantheon`, `kde`, `windows`, `macos`, or a custom layout string                                                     | `auto`         | Set the placement of window control buttons.<br/>Custom layouts use GNOME format, e.g. `close,minimize:maximize`.        |
+| `--extra`, `--extras`     | `-e`  | One or more extras (see `--list-options`)                                                                                             | None           | Enable one or more optional tweaks.                                                                                      |
+| `--custom-css`            |       | Path to a CSS file                                                                                                                    | None           | Load additional CSS after the theme.                                                                                     |
+| `--uninstall`             | `-u`  |                                                                                                                                       | Disabled       | Remove the skin from the specified Steam installations.                                                                  |
+| `--debug`                 | `-d`  |                                                                                                                                       |                | Show debug output.                                                                                                       |
+| `--list-options`          | `-l`  |                                                                                                                                       |                | List available color themes and extras, then exit.                                                                       |
+| `--help`                  | `-h`  |                                                                                                                                       |                | Show help and exit.                                                                                                      |
+| `--version`               | `-v`  |                                                                                                                                       |                | Show the installer version and exit.                                                                                     |
 
 
 Examples:

@@ -1,1 +1,4 @@
-@import "/themes_custom/Adwaita/adwaita/main.css";
+@import "/themes_custom/Adwaita/adwaita/css/main/main.css";
+@import "/themes_custom/Adwaita/adwaita/css/chat/chat.css";
+@import "/themes_custom/Adwaita/adwaita/css/dialogs/dialogs.css";
+@import "/themes_custom/Adwaita/adwaita/css/dialogs/login.css";
