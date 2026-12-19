@@ -33,7 +33,7 @@ function observeScrollbars(selectors, useSiblingSlot) {
             scrollbars: slot ? { slot } : undefined
         }, {
             overflow: { x: "hidden", y: "scroll" },
-            update: { debounce: { resize: [1000, 1000] } },
+            update: { debounce: { mutation: [100, 400], resize: [1000, 1000] } },
             scrollbars: { theme: null, autoHide: "leave", clickScroll: "instant" }
         }, { destroyed: () => slot?.remove() });
 
