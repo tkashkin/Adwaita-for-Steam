@@ -20,6 +20,10 @@ const popups = {
         match: /^(?:PopupWindow|ChatRoomGroupSettings)(?:_.*)?$/,
         css: ["/adwaita/css/dialogs/dialogs.css"],
         js: ["/adwaita/js/dialogs/dialogs.js"]
+    },
+    toasts: {
+        match: /^notificationtoasts_/,
+        css: ["/adwaita/css/toasts/toasts.css"]
     }
 };
 

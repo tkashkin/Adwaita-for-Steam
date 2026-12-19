@@ -194,7 +194,7 @@ html.client_chat_frame
     }
 
     /* Outline */
-    #popup_target:not(.ContextMenuPopupBody > *, .eb4wYo7KjI4-)::after,
+    #popup_target:not(.ContextMenuPopupBody > *, ._9NF0T6xj-9g- > *, .eb4wYo7KjI4-)::after,
     #popup_target.eb4wYo7KjI4- .q3O-Z2poN58-:not(.Maximized)::after,
     .FullModalOverlay .ModalPosition_Content::after,
     .nDeyaiwwOlE-::after
