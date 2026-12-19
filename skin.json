@@ -45,6 +45,10 @@
             "TargetJs": "adwaita/js/dialogs/dialogs.js"
         },
         {
+            "MatchRegexString": "._9NF0T6xj-9g-",
+            "TargetCss": "injectors/millennium/toasts.css"
+        },
+        {
             "MatchRegexString": ".DesktopUI",
             "TargetCss": "injectors/millennium/login.css"
         },
