@@ -3,6 +3,7 @@ document.body.classList.add("adw-injected");
 import("./sidebar-toggle.js");
 import("./library/details/fallback-title.js");
 import("./library/details/dialogs/compatibility.js");
+import("./library/details/dialogs/achievements.js");
 
 import { setupOverlayScrollbars } from "../utils/overlay-scrollbars.js";
 

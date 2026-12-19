@@ -1,0 +1,636 @@
+/* Game details: achievements overlay, and the pinned row Steam clones into <body> while it is dragged */
+body.DesktopUI div.zzZHPq5ySQ8-:has(> div.LGdQvqwvKH0-),
+body.DesktopUI div.QVhrOAytWng-.lLrSidtylZE-
+{
+    /* Steam UI kit text and accent tokens */
+    --font-family: var(--adw-text-font);
+    --color-text-body-title: var(--adw-window-fg);
+    --color-text-body-subtitle: var(--adw-window-fg);
+    --color-text-body-body: var(--adw-window-fg);
+    --color-text-body-description: color-mix(in srgb, var(--adw-window-fg) var(--adw-dim-label-opacity), transparent);
+    --color-text-body-note: color-mix(in srgb, var(--adw-window-fg) var(--adw-dim-label-opacity), transparent);
+    --color-text-light-title: var(--adw-window-fg);
+    --color-text-light-body: var(--adw-window-fg);
+    --color-accent-8: var(--adw-accent-bg);
+    --color-blue-8: var(--adw-accent-bg);
+    --color-blue-10: var(--adw-accent);
+    --color-amber-9: var(--adw-warning);
+    --color-amber-10: var(--adw-warning);
+    --color-plum-10: var(--adw-success-bg);
+    --color-progress-bar-background: color-mix(in srgb, currentColor var(--adw-trough-opacity), transparent);
+    --color-progress-bar-foreground: var(--adw-accent-bg);
+    --progress-bar-radius: var(--adw-button-pill-radius);
+    --separator-color: color-mix(in srgb, currentColor var(--adw-border-opacity), transparent);
+
+    color: var(--adw-window-fg) !important;
+
+    /* Blurred game artwork */
+    > div.LGdQvqwvKH0-
+    {
+        display: none !important;
+    }
+
+    div.zkgtVT8rcpY- + .adw-scrollbar-slot
+    {
+        color: var(--adw-window-fg);
+        z-index: 2;
+    }
+
+    /* Header: title and stats */
+    h1.CYJ1C2fZ7fQ-.iPtXWzTzC0Y-
+    {
+        font-size: var(--adw-text-title1-size) !important;
+        font-weight: var(--adw-text-title1-weight) !important;
+    }
+
+    div.w0K741OLJWs-
+    {
+        color: color-mix(in srgb, currentColor var(--adw-dim-label-opacity), transparent) !important;
+    }
+
+    div._0I3QFsDDOjQ-
+    {
+        border-radius: var(--adw-card-radius) !important;
+        overflow: hidden !important;
+    }
+
+    /* Summary and friends cards */
+    div.F0eRwJLT4Nw-,
+    div.K09F10Jw1wQ-,
+    div.XvHzuKj2nq8-
+    {
+        background: var(--adw-card-bg) !important;
+        color: var(--adw-card-fg) !important;
+        border-radius: var(--adw-card-radius) !important;
+        box-shadow: var(--adw-card-shadow), var(--adw-card-outline-last) !important;
+    }
+
+    /* All achievements unlocked: success tinted card, Steam hides the stars and sparkles under reduced motion */
+    div.hzuF9M5ShnE-.q4Z2slQyh-4-
+    {
+        background: linear-gradient(color-mix(in srgb, var(--adw-success-bg) 12%, transparent), color-mix(in srgb, var(--adw-success-bg) 12%, transparent)), var(--adw-card-bg) !important;
+        color: var(--adw-card-fg) !important;
+        border-radius: var(--adw-card-radius) !important;
+        box-shadow: var(--adw-card-shadow), var(--adw-card-outline-last) !important;
+
+        div.pu307mR4Z4Y-
+        {
+            border-radius: inherit !important;
+        }
+
+        div.NyqmifTXxEc-
+        {
+            display: none !important;
+        }
+
+        div.rTzSEwIOQwQ-
+        {
+            opacity: 0.5 !important;
+        }
+
+        div.F0eRwJLT4Nw-
+        {
+            background: none !important;
+            box-shadow: none !important;
+        }
+
+        span.lZEi3h4e520- svg path
+        {
+            fill: var(--adw-warning) !important;
+        }
+    }
+
+    /* Set awards: base game and DLC colors */
+    span.lZEi3h4e520-
+    {
+        svg path
+        {
+            fill: var(--adw-accent-bg) !important;
+        }
+
+        &.TXcYUD1Db2M- svg path
+        {
+            fill: var(--adw-success-bg) !important;
+        }
+
+        div.JOlv77xMG8U-
+        {
+            opacity: 0.6 !important;
+        }
+    }
+
+    span.hyh2usV4JzY-
+    {
+        --text-color: var(--adw-warning) !important;
+    }
+
+    /* Summary and friend progress bars, one segment per set */
+    div.GHgOdVtfrgI-:has(> div.tfw018uk03s-)
+    {
+        border-radius: var(--adw-button-pill-radius) !important;
+        background: color-mix(in srgb, currentColor var(--adw-trough-opacity), transparent) !important;
+
+        @media (prefers-contrast: more)
+        {
+            box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor var(--adw-border-opacity), transparent) !important;
+        }
+
+        div.tfw018uk03s-
+        {
+            background: var(--adw-accent-bg) !important;
+        }
+
+        div.tfw018uk03s-.DnJgqLVhD34-
+        {
+            background: var(--adw-success-bg) !important;
+        }
+    }
+
+    /* Switches */
+    div.d-BLqkeCLbk-
+    {
+        --track-width: 46px;
+        --track-height: 26px;
+        outline: 0 solid transparent !important;
+        outline-offset: 2px !important;
+        cursor: var(--adw-cursor-pointer) !important;
+        transition: var(--adw-focus-transition) !important;
+
+        &:focus-visible
+        {
+            outline: 2px solid color-mix(in srgb, var(--adw-accent) var(--adw-focus-border-opacity), transparent) !important;
+        }
+
+        div.Ehgs1xAPJUY-
+        {
+            background: color-mix(in srgb, currentColor var(--adw-trough-opacity), transparent) !important;
+            transition: var(--adw-button-transition) !important;
+
+            &::before
+            {
+                content: none !important;
+            }
+        }
+
+        div.BiPJnzSoYb4-
+        {
+            box-sizing: border-box !important;
+            width: 20px !important;
+            height: 20px !important;
+            margin: 3px !important;
+            background: color-mix(in srgb, white 80%, var(--adw-view-bg)) !important;
+            box-shadow: 0 2px 4px rgba(0, 0, 6, 0.2) !important;
+            transition: var(--adw-button-transition), transform var(--adw-transition) !important;
+        }
+
+        &:hover
+        {
+            div.Ehgs1xAPJUY-
+            {
+                background: color-mix(in srgb, currentColor var(--adw-trough-hover-opacity), transparent) !important;
+            }
+
+            div.BiPJnzSoYb4-
+            {
+                background: white !important;
+            }
+        }
+
+        &[aria-checked="true"]
+        {
+            div.Ehgs1xAPJUY-
+            {
+                background: var(--adw-accent-bg) !important;
+            }
+
+            &:hover div.Ehgs1xAPJUY-
+            {
+                background-image: linear-gradient(color-mix(in srgb, var(--adw-accent-fg) 10%, transparent), color-mix(in srgb, var(--adw-accent-fg) 10%, transparent)) !important;
+            }
+
+            div.BiPJnzSoYb4-
+            {
+                background: white !important;
+            }
+        }
+    }
+
+    /* Buttons, dropdowns and the search entry */
+    div.SPBgilcrPoU-
+    {
+        color: inherit !important;
+        border-radius: var(--adw-button-radius) !important;
+        box-shadow: var(--adw-button-hc-outline) !important;
+        transition: var(--adw-button-transition), var(--adw-focus-transition) !important;
+        outline: 0 solid transparent !important;
+        outline-offset: 2px !important;
+
+        &:focus-visible
+        {
+            outline: 2px solid color-mix(in srgb, var(--adw-accent) var(--adw-focus-border-opacity), transparent) !important;
+        }
+
+        &.Ln--Xddyrmk-
+        {
+            opacity: var(--adw-disabled-opacity) !important;
+        }
+
+        /* Flat */
+        &.k9-hKA0sTXo-
+        {
+            background: transparent !important;
+
+            &:hover
+            {
+                background: color-mix(in srgb, currentColor var(--adw-button-bg-opacity), transparent) !important;
+            }
+
+            &:active
+            {
+                background: color-mix(in srgb, currentColor var(--adw-button-bg-opacity-active), transparent) !important;
+            }
+        }
+
+        /* Regular */
+        &.WvP1Y18EUvo-
+        {
+            background: color-mix(in srgb, currentColor var(--adw-button-bg-opacity), transparent) !important;
+
+            &:hover
+            {
+                background: color-mix(in srgb, currentColor var(--adw-button-bg-opacity-hover), transparent) !important;
+            }
+
+            &:active
+            {
+                background: color-mix(in srgb, currentColor var(--adw-button-bg-opacity-active), transparent) !important;
+            }
+        }
+
+        /* Search entry */
+        &.cD3sooLYRIw-
+        {
+            background: color-mix(in srgb, currentColor var(--adw-button-bg-opacity), transparent) !important;
+            outline-offset: 4px !important;
+
+            &:focus-within
+            {
+                outline: 2px solid color-mix(in srgb, var(--adw-accent) var(--adw-focus-border-opacity), transparent) !important;
+                outline-offset: 0 !important;
+            }
+
+            input
+            {
+                color: inherit !important;
+                font-family: var(--adw-text-font) !important;
+
+                &::placeholder
+                {
+                    color: color-mix(in srgb, currentColor var(--adw-dim-label-opacity), transparent) !important;
+                }
+
+                &::selection
+                {
+                    color: var(--adw-accent-fg) !important;
+                    background: var(--adw-accent-bg) !important;
+                }
+            }
+        }
+    }
+
+    /* Dropdown popovers */
+    div._3jpwJsAoUYI-
+    {
+        background: var(--adw-popover-bg) !important;
+        color: var(--adw-popover-fg) !important;
+        border-radius: var(--adw-menu-radius) !important;
+        padding: var(--adw-menu-padding) !important;
+        box-shadow: inset 0 0 0 1px var(--adw-popover-outline), var(--adw-popover-shadow) !important;
+        filter: none !important;
+
+        div.vNNhEahPBA0-
+        {
+            margin: 4px 0 !important;
+        }
+
+        /* Divider below the friends filter */
+        div.fS9t6DH7Z-U-
+        {
+            --border: 1px solid color-mix(in srgb, currentColor var(--adw-border-opacity), transparent) !important;
+        }
+
+        div._1ogKYNGwSuc-
+        {
+            color: inherit !important;
+            /* Steam sizes the popover to its button, so the menu padding comes out of the items */
+            padding-inline: 6px !important;
+            border-radius: var(--adw-menu-item-radius) !important;
+            font-size: var(--adw-text-menu-size) !important;
+            font-weight: var(--adw-text-menu-weight) !important;
+            cursor: var(--adw-cursor-pointer) !important;
+
+            &[data-focused="true"],
+            &[data-selected="true"]
+            {
+                background: color-mix(in srgb, currentColor var(--adw-hover-opacity), transparent) !important;
+                box-shadow: var(--adw-button-hc-outline) !important;
+            }
+
+            &:active
+            {
+                background: color-mix(in srgb, currentColor var(--adw-active-opacity), transparent) !important;
+            }
+
+            &[aria-disabled="true"]
+            {
+                background: transparent !important;
+                opacity: var(--adw-disabled-opacity) !important;
+            }
+        }
+    }
+
+    /* Checkboxes in the friends popover */
+    div.rSf9Bk02W2U-
+    {
+        --icon-color: var(--adw-accent-fg);
+
+        div.iOKN2zGTVXQ-
+        {
+            border: none !important;
+            border-radius: var(--adw-checkbox-radius) !important;
+            background: transparent !important;
+            box-shadow: inset 0 0 0 2px color-mix(in srgb, currentColor var(--adw-checkbox-outline-opacity), transparent) !important;
+        }
+
+        &:hover div.iOKN2zGTVXQ-
+        {
+            box-shadow: inset 0 0 0 2px color-mix(in srgb, currentColor var(--adw-checkbox-outline-opacity-hover), transparent) !important;
+        }
+
+        &[aria-checked="true"] div.iOKN2zGTVXQ-
+        {
+            background: var(--adw-accent-bg) !important;
+            box-shadow: none !important;
+        }
+    }
+
+    /* Set groups: base game and DLC */
+    div._72o-ieJMges-,
+    div.hB1Aq6cajIA-
+    {
+        background: var(--adw-card-bg) !important;
+        color: var(--adw-card-fg) !important;
+        border: none !important;
+        border-radius: var(--adw-card-radius) !important;
+        box-shadow: var(--adw-card-shadow), var(--adw-card-outline-last) !important;
+        filter: none !important;
+        transition: var(--adw-button-transition) !important;
+
+        &:hover
+        {
+            background: linear-gradient(color-mix(in srgb, currentColor var(--adw-view-hover-opacity), transparent), color-mix(in srgb, currentColor var(--adw-view-hover-opacity), transparent)), var(--adw-card-bg) !important;
+        }
+
+        /* Collapse chevron */
+        div.QuuO2xZk8T4-
+        {
+            color: color-mix(in srgb, currentColor var(--adw-dim-label-opacity), transparent) !important;
+        }
+
+        &:hover div.QuuO2xZk8T4-
+        {
+            color: inherit !important;
+        }
+
+        div.J8cB4nRy0ZI-
+        {
+            --achievement-progress-bar-background: color-mix(in srgb, currentColor var(--adw-trough-opacity), transparent) !important;
+            --achievement-progress-bar-foreground: var(--adw-accent-bg) !important;
+        }
+
+        div.J8cB4nRy0ZI-.PBxbXDJoV-o-
+        {
+            --achievement-progress-bar-foreground: var(--adw-success-bg) !important;
+        }
+    }
+
+    /* DLC capsule in set groups */
+    div.hB1Aq6cajIA- a.KkSYzTrrf-0-
+    {
+        display: block !important;
+        border-radius: var(--adw-gameicon-radius) !important;
+        overflow: hidden !important;
+    }
+
+    /* Achievement icons, as in the details sidebar */
+    img.CK7wluN09Eo-
+    {
+        border-radius: var(--adw-gameicon-radius) !important;
+        box-sizing: border-box !important;
+
+        &:not(.HTU-WDYrxMw-)
+        {
+            outline: 1px solid color-mix(in srgb, currentColor var(--adw-border-opacity), transparent) !important;
+            outline-offset: -1px !important;
+        }
+    }
+
+    /* Set ribbon icon */
+    div.ogwnbVkVNpc-
+    {
+        --ribbon-color: color-mix(in srgb, currentColor var(--adw-dim-label-opacity), transparent) !important;
+        --gradient-from: color-mix(in srgb, currentColor var(--adw-dim-label-opacity), transparent) !important;
+        --gradient-to: color-mix(in srgb, currentColor var(--adw-dim-label-opacity), transparent) !important;
+
+        &.weYnIj8KvKQ-
+        {
+            --ribbon-color: var(--adw-accent-bg) !important;
+            --gradient-from: var(--adw-accent-bg) !important;
+            --gradient-to: var(--adw-accent-bg) !important;
+        }
+
+        &.weYnIj8KvKQ-.TXcYUD1Db2M-
+        {
+            --ribbon-color: var(--adw-success-bg) !important;
+            --gradient-from: var(--adw-success-bg) !important;
+            --gradient-to: var(--adw-success-bg) !important;
+        }
+    }
+
+    /* Friend comparison */
+    div.XvHzuKj2nq8- > div.vNNhEahPBA0-
+    {
+        --separator-color: color-mix(in srgb, currentColor var(--adw-border-opacity), transparent) !important;
+    }
+
+    div.crPiIxeOTUA-
+    {
+        background: var(--adw-card-bg) !important;
+        border-radius: var(--adw-button-radius) !important;
+        box-shadow: var(--adw-card-shadow), var(--adw-card-outline-last) !important;
+    }
+
+    div.nuOFpx43hCU-
+    {
+        border: none !important;
+        border-radius: 50% !important;
+    }
+
+    /* Avatars, as in widgets/avatars.css: round with a status ring */
+    div.HnrHdXpIj-8-
+    {
+        position: relative !important;
+        color: var(--adw-user-offline) !important;
+        background: none !important;
+        border-radius: 50% !important;
+
+        &.CkLi--sYgjU-
+        {
+            color: var(--adw-user-online) !important;
+        }
+
+        &.Lf05iLDlzcc-
+        {
+            color: var(--adw-user-ingame) !important;
+        }
+
+        div.tB4PMZSfdbY-
+        {
+            position: absolute !important;
+            inset: 0 !important;
+            width: auto !important;
+            height: auto !important;
+            z-index: 1 !important;
+            border-radius: 50% !important;
+            background: none !important;
+            mask: none !important;
+            opacity: 1 !important;
+            box-shadow: inset 0 0 0 1px currentColor !important;
+            pointer-events: none !important;
+        }
+
+        img.zOONzPWYOt8-
+        {
+            box-sizing: border-box !important;
+            width: 100% !important;
+            height: 100% !important;
+            border: none !important;
+            border-radius: 50% !important;
+            box-shadow: none !important;
+            background: none !important;
+        }
+    }
+
+    /* Pinned achievements, except the floating bar shown while scrolling (OverlayPinned) */
+    div.hBLCLdn2tcs-:not(.Y7YR2ymN-Rk-)
+    {
+        outline: none !important;
+        background: var(--adw-card-bg) !important;
+        color: var(--adw-card-fg) !important;
+        border-radius: var(--adw-card-radius) !important;
+        box-shadow: var(--adw-card-shadow), var(--adw-card-outline-last) !important;
+    }
+
+    /* Pinned rows: hover like a list row instead of Steam's glow */
+    div.QVhrOAytWng-
+    {
+        filter: none !important;
+        box-shadow: none !important;
+        transition: background-color var(--adw-transition) !important;
+
+        &:hover,
+        &:focus-within
+        {
+            background: color-mix(in srgb, currentColor var(--adw-view-hover-opacity), transparent) !important;
+        }
+    }
+
+    div.bN6u4xtOHtc- [data-index]:last-child div.QVhrOAytWng-
+    {
+        border-radius: 0 0 var(--adw-card-radius) var(--adw-card-radius) !important;
+    }
+
+    /* Drag handle */
+    svg.ETIQ7fGYNMw-
+    {
+        color: color-mix(in srgb, currentColor var(--adw-dim-label-opacity), transparent) !important;
+    }
+
+    div.QVhrOAytWng-:is(:hover, :focus-within, .lLrSidtylZE-) svg.ETIQ7fGYNMw-
+    {
+        color: currentColor !important;
+    }
+
+    /* Achievement rows */
+    div.FG2fskqwjdY-
+    {
+        --color-text-body-subtitle: color-mix(in srgb, var(--adw-window-fg) var(--adw-dim-label-opacity), transparent);
+        border-bottom-color: color-mix(in srgb, currentColor var(--adw-border-opacity), transparent) !important;
+    }
+
+    /* Progress on locked achievements */
+    div.EuYeqeoEgCU-:not(.J8cB4nRy0ZI-)
+    {
+        --achievement-progress-bar-background: color-mix(in srgb, currentColor var(--adw-trough-opacity), transparent) !important;
+        --achievement-progress-bar-foreground: var(--adw-accent-bg) !important;
+    }
+}
+
+body.DesktopUI div.zzZHPq5ySQ8-:has(> div.LGdQvqwvKH0-)
+{
+    background: var(--adw-window-bg) !important;
+    border-radius: var(--adw-dialog-radius) !important;
+    box-shadow: var(--adw-dialog-shadow) !important;
+}
+
+/* Dragged pinned row: lifted like a popover */
+body.DesktopUI div.QVhrOAytWng-.lLrSidtylZE-
+{
+    background: linear-gradient(var(--adw-card-bg), var(--adw-card-bg)), var(--adw-window-bg) !important;
+    filter: none !important;
+    border-radius: var(--adw-card-radius) !important;
+    box-shadow: inset 0 0 0 1px var(--adw-popover-outline), var(--adw-popover-shadow) !important;
+}
+
+/* Close button */
+body.DesktopUI div.zzZHPq5ySQ8-:has(> div.LGdQvqwvKH0-) + div.gXgENsjUNSk-
+{
+    display: grid !important;
+    place-items: center !important;
+    box-sizing: border-box !important;
+    inset: 11px 11px auto auto !important;
+    width: 24px !important;
+    height: 24px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    color: var(--adw-window-fg) !important;
+    background: color-mix(in srgb, currentColor var(--adw-button-bg-opacity), transparent) !important;
+    box-shadow: var(--adw-button-hc-outline) !important;
+    transition: var(--adw-button-transition) !important;
+    cursor: var(--adw-cursor-pointer) !important;
+    z-index: 7 !important;
+
+    &:hover
+    {
+        background: color-mix(in srgb, currentColor var(--adw-button-bg-opacity-hover), transparent) !important;
+    }
+
+    &:active
+    {
+        background: color-mix(in srgb, currentColor var(--adw-button-bg-opacity-active), transparent) !important;
+    }
+
+    > svg
+    {
+        display: none !important;
+    }
+
+    &::before
+    {
+        content: "";
+        width: 16px;
+        height: 16px;
+        background: currentColor;
+        mask: var(--adw-icon-window-close) center / contain no-repeat;
+    }
+}
