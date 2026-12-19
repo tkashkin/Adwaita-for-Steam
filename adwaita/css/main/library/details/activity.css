@@ -1048,11 +1048,378 @@ body.DesktopUI div.Rt1W3uXgXFk-
         }
     }
 
-    /* Rating, comments - hide */
-    div.A83pAHwLuA8-,
-    div._3n9NxSTG6b4-
+    /* User events - comment thread */
+    div.BGEtRLmyj4E- > div > div.gD19oc1L2Rg-.Panel:has(> div.Panel > div._3n9NxSTG6b4-)
     {
-        display: none !important;
+        flex-wrap: wrap !important;
+
+        /* Comments and reply field are not part of the clickable row */
+        &:has(div.NDFizXyzUmY- > div:not(.pqp-DqOpCA4-):hover)
+        {
+            --adw-hover-overlay: 0%;
+        }
+
+        &:has(div.NDFizXyzUmY- > div:not(.pqp-DqOpCA4-) :focus-visible)
+        {
+            outline-color: transparent !important;
+        }
+
+        /* Flatten thread wrappers to place the rating bar in the event row and comments below it */
+        > div.Panel:has(> div._3n9NxSTG6b4-),
+        div._3n9NxSTG6b4-,
+        div._3n9NxSTG6b4- > div._5KwNwvnMbFk-,
+        div._3n9NxSTG6b4- > div.NDFizXyzUmY-
+        {
+            display: contents !important;
+        }
+
+        /* Rating container */
+        div.pqp-DqOpCA4-
+        {
+            position: relative !important;
+            z-index: 2 !important;
+            display: flex !important;
+            align-items: center !important;
+            align-self: center !important;
+            min-height: var(--adw-row-height) !important;
+            flex-shrink: 1 !important;
+            min-width: 0 !important;
+            max-width: 50% !important;
+            margin: 0 0 0 12px !important;
+            padding: 0 !important;
+        }
+
+        /* Comments, reply field */
+        div.NDFizXyzUmY- > div:not(.pqp-DqOpCA4-)
+        {
+            position: relative !important;
+            z-index: 2 !important;
+            flex-basis: 100% !important;
+            box-sizing: border-box !important;
+            margin: 0 !important;
+            padding: 0 0 12px 0 !important;
+            cursor: default !important;
+        }
+
+        div.NDFizXyzUmY- > div:not(.pqp-DqOpCA4-, .oFIS05jaupg-):has(div._9kkOwC5QNik-)
+        {
+            box-shadow: inset 0 1px var(--adw-card-outline-color) !important;
+            flex-basis: calc(100% + 24px) !important;
+            margin: 0 -12px !important;
+            padding: 12px 12px 6px 12px !important;
+        }
+
+        /* Reply field */
+        div.NDFizXyzUmY- > div.oFIS05jaupg-
+        {
+            margin: 0 0 12px 0 !important;
+            padding: 0 !important;
+        }
+
+        div.NDFizXyzUmY- > div:not(.pqp-DqOpCA4-, .oFIS05jaupg-):not(:has(div._9kkOwC5QNik-)) + div.oFIS05jaupg-
+        {
+            margin-top: 12px !important;
+        }
+    }
+
+    /* Partner events - rating bar */
+    div.gD19oc1L2Rg-.Panel:has(> div.A83pAHwLuA8-)
+    {
+        > div.A83pAHwLuA8-
+        {
+            z-index: 2 !important;
+            width: fit-content !important;
+            max-width: 50% !important;
+            height: fit-content !important;
+        }
+
+        /* Text only - place in the row */
+        &:has(div.AD0M8ncMUIw-)
+        {
+            display: flex !important;
+            align-items: center !important;
+
+            > div.Panel
+            {
+                flex-grow: 1 !important;
+                min-width: 0 !important;
+            }
+
+            > div.A83pAHwLuA8-
+            {
+                position: relative !important;
+                flex-shrink: 0 !important;
+                margin: 0 12px 0 0 !important;
+            }
+        }
+
+        /* With image - place on the subtitle line, next to the image */
+        &:not(:has(div.AD0M8ncMUIw-)) div.A7rEq-tpG-s-
+        {
+            anchor-name: --adw-activity-partner-subtitle;
+        }
+
+        &:not(:has(div.AD0M8ncMUIw-)) > div.A83pAHwLuA8-
+        {
+            position: absolute !important;
+            top: anchor(--adw-activity-partner-subtitle center, 15px) !important;
+            right: calc(250px + 12px) !important; /* Image width */
+            translate: 0 -50% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            gap: 0 !important;
+
+            /* Rating details - no room next to the subtitle */
+            div._0OIOka8cgHA-
+            {
+                display: none !important;
+            }
+
+            /* Comment, like, award buttons */
+            div.Zwjy3shrbHk-,
+            div.y-DQp6oYqiA-,
+            div._64jNUf29LJo-
+            {
+                gap: 3px !important;
+                height: 24px !important;
+                min-width: 24px !important;
+                padding: 0 6px !important;
+
+                svg
+                {
+                    width: 20px !important;
+                    height: 20px !important;
+                }
+            }
+        }
+    }
+
+    /* Rating bar */
+    div.A83pAHwLuA8-
+    {
+        gap: 6px !important;
+        align-items: center !important;
+        color: inherit !important;
+        font-family: var(--adw-text-font) !important;
+
+        /* Rating details */
+        div._0OIOka8cgHA-
+        {
+            flex-shrink: 1 !important;
+            min-width: 0 !important;
+            overflow: hidden !important;
+            white-space: nowrap !important;
+            text-overflow: ellipsis !important;
+            color: color-mix(in srgb, currentColor var(--adw-dim-label-opacity), transparent) !important;
+            font-size: var(--adw-text-row-subtitle-size) !important;
+            font-weight: var(--adw-text-row-subtitle-weight) !important;
+            text-shadow: none !important;
+            letter-spacing: normal !important;
+        }
+
+        /* Button spacer */
+        div.odHmYrCfIuQ-
+        {
+            display: none !important;
+        }
+
+        /* Comment, like, award buttons */
+        div.Zwjy3shrbHk-,
+        div.y-DQp6oYqiA-,
+        div._64jNUf29LJo-
+        {
+            flex-shrink: 0 !important;
+            gap: 6px !important;
+            box-sizing: border-box !important;
+            height: 34px !important;
+            min-width: 34px !important;
+            margin: 0 !important;
+            padding: 0 9px !important;
+            border-radius: var(--adw-button-radius) !important;
+            color: inherit !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            font-size: var(--adw-text-row-title-size) !important;
+            font-weight: var(--adw-text-row-title-weight) !important;
+            cursor: var(--adw-cursor-pointer) !important;
+            transition: var(--adw-button-transition) !important;
+
+            &:hover
+            {
+                background: color-mix(in srgb, currentColor var(--adw-hover-opacity), transparent) !important;
+                box-shadow: var(--adw-button-hc-outline) !important;
+            }
+
+            &:active
+            {
+                background: color-mix(in srgb, currentColor var(--adw-active-opacity), transparent) !important;
+                box-shadow: var(--adw-button-hc-outline) !important;
+            }
+
+            > div
+            {
+                display: flex !important;
+                align-items: center !important;
+                color: inherit !important;
+                line-height: normal !important;
+            }
+
+            svg
+            {
+                width: 24px !important;
+                height: 24px !important;
+            }
+
+            svg,
+            svg *
+            {
+                color: inherit !important;
+                fill: currentColor !important;
+                stroke: currentColor !important;
+            }
+        }
+
+        /* Comment button in popups */
+        div.Zwjy3shrbHk-:not(.f1k-wuae8AM-)
+        {
+            background: transparent !important;
+            box-shadow: none !important;
+            cursor: default !important;
+        }
+
+        /* Liked */
+        div.y-DQp6oYqiA-:not(.f1k-wuae8AM-)
+        {
+            color: var(--adw-accent) !important;
+        }
+    }
+
+    /* Comments */
+    div._9kkOwC5QNik-
+    {
+        gap: 12px !important;
+        margin: 0 0 6px 0 !important;
+        padding: 0 !important;
+        background: none !important;
+
+        /* Avatar */
+        div.ySeNzuInBz8-
+        {
+            margin: 0 !important;
+            cursor: var(--adw-cursor-pointer) !important;
+        }
+
+        /* Name */
+        span.kb9-DnemGu8-
+        {
+            cursor: var(--adw-cursor-pointer) !important;
+        }
+
+        /* Time */
+        div._67utDc9WeGQ-
+        {
+            color: color-mix(in srgb, var(--adw-card-fg) var(--adw-dim-label-opacity), transparent) !important;
+            font-family: var(--adw-text-font) !important;
+            font-size: var(--adw-text-row-subtitle-size) !important;
+            font-weight: var(--adw-text-row-subtitle-weight) !important;
+            text-shadow: none !important;
+            letter-spacing: normal !important;
+        }
+
+        /* Text */
+        div.csaudnUiIaQ-
+        {
+            color: var(--adw-card-fg) !important;
+            font-family: var(--adw-text-font) !important;
+            font-size: var(--adw-text-row-title-size) !important;
+            font-weight: var(--adw-text-row-title-weight) !important;
+            line-height: normal !important;
+            text-shadow: none !important;
+            letter-spacing: normal !important;
+        }
+
+        /* Controls */
+        div.qKfESF8qDkU-
+        {
+            align-items: center !important;
+            gap: 6px !important;
+            margin: 0 0 0 12px !important;
+
+            /* Like, delete buttons */
+            div.LRe067IbWHc-,
+            div.aaKjCBLVm5I-
+            {
+                display: flex !important;
+                align-items: center !important;
+                margin: 0 !important;
+                border-radius: var(--adw-button-radius) !important;
+                color: color-mix(in srgb, var(--adw-card-fg) var(--adw-dim-label-opacity), transparent) !important;
+                background: transparent !important;
+                box-shadow: none !important;
+                cursor: var(--adw-cursor-pointer) !important;
+                transition: var(--adw-button-transition) !important;
+
+                &:hover
+                {
+                    color: var(--adw-card-fg) !important;
+                    background: color-mix(in srgb, currentColor var(--adw-hover-opacity), transparent) !important;
+                    box-shadow: var(--adw-button-hc-outline) !important;
+                }
+
+                &:active
+                {
+                    background: color-mix(in srgb, currentColor var(--adw-active-opacity), transparent) !important;
+                    box-shadow: var(--adw-button-hc-outline) !important;
+                }
+
+                svg,
+                svg *
+                {
+                    color: inherit !important;
+                    fill: currentColor !important;
+                    stroke: currentColor !important;
+                }
+            }
+
+            /* Like count */
+            div.eggQM7E7QME-
+            {
+                align-items: center !important;
+                color: inherit !important;
+                font-family: var(--adw-text-font) !important;
+                font-size: var(--adw-text-row-subtitle-size) !important;
+                font-weight: var(--adw-text-row-subtitle-weight) !important;
+            }
+
+            /* Liked */
+            svg.ZcWXgMI5JWM-._1V2MPt8q-5c-
+            {
+                color: var(--adw-accent) !important;
+            }
+        }
+    }
+
+    /* Rating details, comments - names */
+    span.kb9-DnemGu8-,
+    span.kb9-DnemGu8- span
+    {
+        color: var(--adw-card-fg) !important;
+        font-family: var(--adw-text-font) !important;
+        font-weight: var(--adw-text-link-weight) !important;
+        text-shadow: none !important;
+        letter-spacing: normal !important;
+
+        &.online,
+        &.online span
+        {
+            color: var(--adw-user-online) !important;
+        }
+
+        &.ingame,
+        &.ingame span
+        {
+            color: var(--adw-user-ingame) !important;
+        }
     }
 
     /* Community content */
@@ -1341,6 +1708,39 @@ body.DesktopUI div.Rt1W3uXgXFk-
                         display: none !important;
                     }
                 }
+            }
+        }
+    }
+}
+
+/* User events - comment thread, opened with the comment button (js/main/library/details/activity-comments.js) */
+body.DesktopUI.adw-activity-comments div.Rt1W3uXgXFk- div.BGEtRLmyj4E- > div > div.gD19oc1L2Rg-.Panel
+{
+    &:not(.adw-activity-comments-open) div.NDFizXyzUmY- > div:not(.pqp-DqOpCA4-)
+    {
+        display: none !important;
+    }
+
+    &.adw-activity-comments-open
+    {
+        div.A83pAHwLuA8-
+        {
+            visibility: visible !important;
+        }
+
+        /* Comment button - checked */
+        div.pqp-DqOpCA4- div.Zwjy3shrbHk-
+        {
+            background: color-mix(in srgb, currentColor var(--adw-button-bg-opacity), transparent) !important;
+
+            &:hover
+            {
+                background: color-mix(in srgb, currentColor var(--adw-button-bg-opacity-hover), transparent) !important;
+            }
+
+            &:active
+            {
+                background: color-mix(in srgb, currentColor var(--adw-button-bg-opacity-active), transparent) !important;
             }
         }
     }
