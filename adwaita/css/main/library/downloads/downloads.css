@@ -793,7 +793,7 @@ body.DesktopUI div.kBw3oxuz7a0-
                                 }
                             }
 
-                            div:not([class]):has(> div.r5-za5itb0s-)
+                            div.yxoJju6lIIQ- > div:has(> div.r5-za5itb0s-)
                             {
                                 display: flex !important;
                                 order: -1 !important;
@@ -801,7 +801,7 @@ body.DesktopUI div.kBw3oxuz7a0-
                             }
 
                             div.CKqgdlAirlw-,
-                            div:not([class]):has(> div.r5-za5itb0s-)
+                            div.yxoJju6lIIQ- > div:has(> div.r5-za5itb0s-)
                             {
                                 flex-basis: auto !important;
                                 display: flex !important;
