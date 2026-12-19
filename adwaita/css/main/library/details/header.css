@@ -207,7 +207,7 @@ body.DesktopUI div.Rt1W3uXgXFk-
                         z-index: 1 !important;
 
                         /* Space for links menu */
-                        div.tDK2Pg6-zpk-:has(div.bmNe8VVYDpk-) &
+                        div.Aq5NYlWgszU-:has(~ div.pPDrGEY0Zu4- div.bmNe8VVYDpk-) &
                         {
                             right: 52px !important;
                         }
@@ -452,7 +452,7 @@ body.DesktopUI div.Rt1W3uXgXFk-
                             mask-image: linear-gradient(to left, transparent, black 16px) !important;
 
                             /* Hide this title if title from info box exists */
-                            div.tDK2Pg6-zpk-:has(div.xftA50eui60- > div.Panel > h1) &
+                            div.Aq5NYlWgszU-:has(~ div._4kRDxEI2EMY- div.xftA50eui60- > div.Panel > h1) &
                             {
                                 display: none !important;
                             }
@@ -492,7 +492,7 @@ body.DesktopUI div.Rt1W3uXgXFk-
                         }
 
                         /* Info button spacer for SteamOS/Deck compatibility */
-                        div.tDK2Pg6-zpk-:has(div.-gmqfyWnoYk-) &
+                        div.Aq5NYlWgszU-:has(~ div._4kRDxEI2EMY- div.-gmqfyWnoYk-) &
                         {
                             mask-image: linear-gradient(to left, transparent, transparent var(--adw-library-details-stats-compat-mask-start, calc(16px + var(--adw-library-details-deck-compat-width))), black var(--adw-library-details-stats-compat-mask-end, calc(24px + var(--adw-library-details-deck-compat-width)))),
                                         linear-gradient(to right, transparent, black 8px) !important;
